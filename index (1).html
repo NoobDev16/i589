@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immigration Forms, Box by Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#111a2e; --line:#22304d; --muted:#8a97b5; --text:#e8edf7;
+  --paper:#f6f1e6; --paper2:#ece5d4; --rule:#2a2a2a; --pink:#c8a0a0;
+  --amber:#ffb547; --amber2:#ff8a3d; --teal:#4fd1c5; --red:#ff6b6b;
+  --drawer:440px; --ease:cubic-bezier(.77,0,.18,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#bg{position:fixed;inset:0;z-index:0}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,#16213d 0%,var(--ink) 70%);transition:opacity .9s var(--ease),visibility .9s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-inner{text-align:center;max-width:820px;padding:24px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);opacity:0;animation:up .8s .2s var(--ease) forwards}
+.big{font-family:"Instrument Serif",serif;font-size:clamp(56px,11vw,140px);line-height:.9;margin:18px 0 8px}
+.big span{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:letter .9s var(--spring) forwards}
+.big em{font-style:italic;color:var(--amber)}
+.sub{color:var(--muted);font-size:18px;line-height:1.5;max-width:560px;margin:0 auto;opacity:0;animation:up .8s 1.2s var(--ease) forwards}
+.stack{position:relative;width:180px;height:120px;margin:34px auto 28px}
+.stack i{position:absolute;inset:0;background:var(--paper);border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;animation:fan 1.1s var(--spring) forwards}
+.stack i::before{content:"";position:absolute;inset:14px;background:repeating-linear-gradient(#0000 0 12px,#c9bfa8 12px 13px)}
+.stack i:nth-child(1){animation-delay:.9s;--r:-14deg;--x:-40px}
+.stack i:nth-child(2){animation-delay:1s;--r:-4deg;--x:-10px}
+.stack i:nth-child(3){animation-delay:1.1s;--r:8deg;--x:26px}
+.go{position:relative;padding:16px 34px;border-radius:999px;background:var(--amber);color:#1a1205;font-weight:600;letter-spacing:.02em;opacity:0;animation:up .8s 2.2s var(--ease) forwards;overflow:hidden;transition:transform .3s var(--spring)}
+.go:hover{transform:scale(1.06)}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.6s 2.4s infinite}
+.fine{margin-top:22px;font-size:12px;color:#5d6a88;opacity:0;animation:up .8s 2.4s var(--ease) forwards}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes letter{to{opacity:1;transform:none}}
+@keyframes fan{from{opacity:0;transform:translateY(80px) rotate(0)}to{opacity:1;transform:translateX(var(--x)) rotate(var(--r))}}
+@keyframes shine{to{transform:translateX(100%)}}
+
+#intro{overflow-y:auto}
+.intro-inner{max-width:1040px;padding:48px 24px}
+.about{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 30px;text-align:left}
+.card{position:relative;background:rgba(17,26,46,.75);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;opacity:0;transform:translateY(40px) rotateX(25deg);animation:cardIn .9s var(--spring) forwards;transition:border-color .3s,transform .4s var(--spring)}
+.card:hover{border-color:var(--amber);transform:translateY(-6px)}
+.card .ic{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;color:var(--amber);margin-bottom:10px}
+.card h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:22px;margin-bottom:8px}
+.card p{font-size:13.5px;line-height:1.6;color:#b9c3d8}
+.card p b{color:var(--text);font-weight:500}
+.meaning{max-width:720px;margin:26px auto 0;font-size:15px;line-height:1.7;color:#c7cfe0;opacity:0;animation:up .8s 1.35s var(--ease) forwards}
+.meaning b{color:var(--amber);font-weight:500}
+@keyframes cardIn{to{opacity:1;transform:none}}
+@media (max-width:900px){.about{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.about{grid-template-columns:1fr}}
+
+
+/* ---------- HUB ---------- */
+#hub{position:fixed;inset:0;z-index:60;overflow-y:auto;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#16213d 0%,var(--ink) 70%);transition:opacity .9s var(--ease),visibility .9s}
+#hub.gone{opacity:0;visibility:hidden}
+.hub-inner{max-width:1080px;padding:56px 24px;text-align:center}
+.hub-title{font-family:"Instrument Serif",serif;font-size:clamp(46px,8vw,108px);line-height:.95;margin:16px 0 14px}
+.hub-title span{display:inline-block;opacity:0;transform:translateY(50px) rotate(6deg);animation:letter .9s var(--spring) forwards}
+.hub-title em{color:var(--amber)}
+.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin:40px 0 26px;text-align:left;perspective:1400px}
+.fcard{position:relative;overflow:hidden;border-radius:22px;padding:28px 28px 26px;background:linear-gradient(160deg,rgba(23,34,60,.95),rgba(13,20,36,.95));border:1px solid var(--line);cursor:pointer;
+ opacity:0;transform:translateY(60px) rotateX(18deg);animation:cardIn 1s var(--spring) forwards;transition:transform .5s var(--spring),border-color .3s,box-shadow .4s}
+.fcard:hover{transform:translateY(-8px) rotateX(3deg);border-color:var(--amber);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,181,71,.25)}
+.fcard::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,181,71,.22),transparent 70%);transition:transform .6s var(--ease)}
+.fcard:hover::before{transform:scale(1.6)}
+.fcard .code{font-family:"Instrument Serif",serif;font-size:72px;line-height:.9;color:transparent;-webkit-text-stroke:1.2px var(--amber)}
+.fcard:hover .code{color:var(--amber)}
+.fcard h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.1;margin:10px 0 10px}
+.fcard p{font-size:14.5px;line-height:1.6;color:#b9c3d8}
+.fcard .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fcard .meta span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.fcard .open{position:absolute;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:var(--amber);color:#1a1205;display:grid;place-items:center;font-size:18px;transform:scale(.8);opacity:.85;transition:transform .4s var(--spring)}
+.fcard:hover .open{transform:scale(1.05) rotate(-45deg)}
+.backlink{display:inline-flex;align-items:center;gap:8px;margin-bottom:6px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);opacity:0;animation:up .6s .1s var(--ease) forwards;transition:all .3s}
+.backlink:hover{color:var(--amber);border-color:var(--amber)}
+/* forms menu */
+.fmenu{position:relative}
+.fmenu>button{display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;transition:all .3s}
+.fmenu>button:hover,.fmenu.open>button{border-color:var(--amber);color:var(--amber)}
+.fmenu .dd{position:absolute;left:0;top:calc(100% + 10px);min-width:320px;background:rgba(13,20,36,.97);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:8px;z-index:30;
+ opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top left;pointer-events:none;transition:all .35s var(--spring);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.fmenu.open .dd{opacity:1;transform:none;pointer-events:auto}
+.dd button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:12px;transition:background .25s}
+.dd button:hover{background:var(--ink2)}
+.dd button.cur{background:linear-gradient(90deg,rgba(255,181,71,.14),transparent)}
+.dd b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;color:var(--amber);min-width:70px}
+.dd span{font-size:13px;line-height:1.35;color:#c7cfe0}
+.dd small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.dd .ddl{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;color:#56627f;padding:6px 12px 4px}
+@media (max-width:760px){.forms{grid-template-columns:1fr}.fmenu .dd{min-width:270px}}
+
+/* ---------- APP SHELL ---------- */
+#app{position:fixed;inset:0;z-index:2;display:grid;grid-template-columns:250px 1fr;grid-template-rows:64px 1fr}
+header{grid-column:1/-1;position:relative;z-index:25;display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(11,18,32,.7);backdrop-filter:blur(12px)}
+.logo{font-family:"Instrument Serif",serif;font-size:26px;white-space:nowrap}
+.logo b{color:var(--amber);font-weight:400;font-style:italic}
+.search{flex:1;max-width:380px;position:relative;margin-left:auto}
+.search input{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 38px;color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .3s,box-shadow .3s}
+.search input:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,181,71,.15)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+.prog{display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+.ring{width:34px;height:34px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--amber);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+.homebtn{display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;transition:all .3s var(--spring)}
+.homebtn:hover{border-color:var(--amber);color:var(--amber);transform:translateX(-3px)}
+.tourbtn{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;transition:all .3s;white-space:nowrap}
+.tourbtn:hover,.tourbtn.on{border-color:var(--amber);color:var(--amber)}
+
+nav{border-right:1px solid var(--line);padding:18px 12px;overflow:auto;background:rgba(11,18,32,.55);backdrop-filter:blur(10px)}
+.navlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;color:#56627f;text-transform:uppercase;margin:4px 10px 12px}
+.part{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;margin-bottom:6px;position:relative;transition:background .3s}
+.part:hover{background:var(--ink2)}
+.part.active{background:linear-gradient(90deg,rgba(255,181,71,.16),transparent)}
+.part.active::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--amber);animation:grow .5s var(--spring)}
+@keyframes grow{from{transform:scaleY(0)}}
+.part small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--amber);letter-spacing:.08em}
+.part span{font-size:14px}
+.part .bar{height:2px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.part .bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .8s var(--ease)}
+.navnote{margin:18px 10px 0;padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:12px;line-height:1.55;color:var(--muted)}
+.navnote b{color:var(--text)}
+kbd{font-family:"IBM Plex Mono",monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--text)}
+
+/* ---------- STAGE ---------- */
+#stage{position:relative;overflow:hidden;perspective:1800px}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,8,16,.65));z-index:3}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:transform 1s var(--ease)}
+#cam.instant{transition:none}
+.sheet{width:860px;background:var(--paper);color:#1b1b1b;border-radius:3px;padding:34px 38px 40px;position:relative;
+  box-shadow:0 1px 0 #fff inset,0 40px 90px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.35);
+  background-image:linear-gradient(var(--paper),var(--paper2));transform-style:preserve-3d}
+.sheet.flip-out{animation:flipOut .55s var(--ease) forwards}
+.sheet.flip-in{animation:flipIn .8s var(--spring)}
+@keyframes flipOut{to{transform:rotateY(-70deg) translateX(-200px) translateZ(-300px);opacity:0}}
+@keyframes flipIn{from{transform:rotateY(60deg) translateX(240px) translateZ(-300px);opacity:0}}
+.formhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--rule);padding-bottom:12px;margin-bottom:6px}
+.formhead .l{font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1.5}
+.formhead h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1;text-align:right}
+.formhead h2 small{display:block;font-family:"IBM Plex Sans";font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#555;margin-top:6px}
+.sec{background:#1b1b1b;color:var(--paper);font-weight:600;font-size:13px;padding:6px 10px;margin:18px 0 0;letter-spacing:.02em}
+.secnote{font-size:11px;color:#555;font-style:italic;padding:6px 2px 2px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);border-left:1px solid var(--rule);border-top:1px solid var(--rule);margin-top:6px}
+.box{grid-column:span var(--s,4);min-height:var(--h,58px);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:7px 9px 8px;position:relative;cursor:pointer;
+  transition:background .35s,opacity .6s,filter .6s,transform .5s var(--spring);opacity:0;transform:translateY(12px)}
+.box.in{opacity:1;transform:none}
+.box .n{font-weight:600;font-size:11px;margin-right:4px}
+.box .lbl{font-size:11px;line-height:1.3;color:#262626}
+.box .fill{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#1d3fa8;margin-top:6px;min-height:15px;opacity:0;transition:opacity .4s}
+.box.done .fill{opacity:.85}
+.box::after{content:"";position:absolute;inset:-1px;border:2px solid var(--amber2);opacity:0;transition:opacity .3s;pointer-events:none}
+.box:hover{background:rgba(255,181,71,.18)}
+.box:hover::after{opacity:1}
+.box.done::before{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(79,209,197,.25)}
+.box.match{background:rgba(255,181,71,.35);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{background:rgba(255,181,71,.12)}}
+.checks{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11px}
+.checks i{font-style:normal}
+.checks i::before{content:"";display:inline-block;width:9px;height:9px;border:1px solid #333;margin-right:4px;vertical-align:-1px}
+.lines{margin-top:8px;height:calc(var(--h,58px) - 38px);background:repeating-linear-gradient(#0000 0 15px,#bdb39c 15px 16px)}
+/* zoom state */
+.zoomed .box{opacity:.18;filter:blur(1.6px) grayscale(.6)}
+.zoomed .box.focus{opacity:1;filter:none;background:#fffaf0;box-shadow:0 0 0 2px var(--amber2),0 18px 40px rgba(0,0,0,.3);z-index:5;transform:scale(1.02)}
+.zoomed .box.focus::after{opacity:1;animation:march 1s linear infinite}
+@keyframes march{50%{border-color:#ffd18a}}
+.stamp{position:absolute;right:46px;top:120px;transform:rotate(-14deg);border:3px solid #b3261e;color:#b3261e;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;letter-spacing:.2em;padding:6px 12px;opacity:.55;border-radius:4px;pointer-events:none}
+
+/* reticle */
+#ret{position:absolute;z-index:4;pointer-events:none;opacity:0;transition:opacity .4s}
+#ret.on{opacity:1}
+#ret i{position:absolute;width:22px;height:22px;border:2px solid var(--amber);transition:all .9s var(--ease)}
+#ret i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+#ret i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+#ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+#ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+
+/* hint chip */
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;font-size:13px;color:var(--muted);background:rgba(17,26,46,.85);border:1px solid var(--line);padding:9px 18px;border-radius:999px;backdrop-filter:blur(8px);transition:opacity .5s,transform .5s var(--ease)}
+.zoomedStage .hint{opacity:0;transform:translate(-50%,20px)}
+.hint b{color:var(--amber);font-weight:500}
+
+/* ---------- DRAWER ---------- */
+#drawer{position:fixed;right:0;top:64px;bottom:0;width:var(--drawer);z-index:10;background:rgba(13,20,36,.92);backdrop-filter:blur(18px);border-left:1px solid var(--line);
+  transform:translateX(105%);transition:transform .8s var(--ease);display:flex;flex-direction:column}
+#drawer.open{transform:none}
+.dtop{display:flex;align-items:center;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.crumb{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;flex:1}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .25s}
+.ib:hover{border-color:var(--amber);color:var(--amber);transform:scale(1.08)}
+.dbody{flex:1;overflow:auto;padding:24px 26px 40px}
+.dbody>*{opacity:0;transform:translateX(30px)}
+.dbody.show>*{animation:slideIn .7s var(--ease) forwards}
+@keyframes slideIn{to{opacity:1;transform:none}}
+.bignum{font-family:"Instrument Serif",serif;font-size:84px;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,181,71,.55);margin-bottom:6px}
+.bignum.sm{font-size:52px;line-height:1;margin-bottom:10px}
+.dtitle.long{font-size:21px;line-height:1.3}
+.dtitle.mid{font-size:26px}
+.dtitle{font-family:"Instrument Serif",serif;font-size:32px;line-height:1.08;margin-bottom:18px}
+.blk{margin-bottom:20px}
+.blk h4{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.blk h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.blk p{font-size:15px;line-height:1.6;color:#d4dbea}
+.tips{list-style:none}
+.tips li{position:relative;padding-left:22px;font-size:14px;line-height:1.55;color:#c7cfe0;margin-bottom:8px}
+.tips li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;background:var(--teal);transform:rotate(45deg)}
+.ex{background:var(--paper);color:#1d3fa8;border-radius:6px;padding:14px 16px;font-family:"IBM Plex Mono",monospace;font-size:14px;min-height:50px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ex::before{content:"SAMPLE ENTRY";position:absolute;top:-9px;left:12px;font-size:9px;letter-spacing:.2em;background:var(--amber);color:#1a1205;padding:2px 7px;border-radius:3px}
+.ex .caret{display:inline-block;width:8px;height:16px;background:#1d3fa8;vertical-align:-3px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.warn{border:1px solid rgba(255,107,107,.4);background:rgba(255,107,107,.08);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;color:#ffd0d0}
+.warn b{color:var(--red)}
+.dnav{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.dnav button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);font-size:13px;transition:all .3s}
+.dnav button:hover{border-color:var(--amber);color:var(--amber)}
+.dnav .nx{background:var(--amber);color:#1a1205;border-color:var(--amber);font-weight:600}
+.dnav .nx:hover{color:#1a1205;filter:brightness(1.1)}
+.tourbar{height:3px;background:var(--amber);width:0;transition:width linear}
+
+/* part splash */
+#splash{position:fixed;inset:64px 0 0 250px;z-index:8;display:grid;place-items:center;pointer-events:none}
+#splash div{font-family:"Instrument Serif",serif;font-size:clamp(40px,7vw,96px);text-align:center;line-height:1;opacity:0}
+#splash small{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.3em;color:var(--amber);margin-bottom:12px}
+#splash.play div{animation:splash 1.5s var(--ease)}
+@keyframes splash{0%{opacity:0;transform:scale(.8);filter:blur(10px)}25%,65%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(1.15);filter:blur(10px)}}
+
+@media (max-width:900px){
+  :root{--drawer:100vw}
+  #app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
+  header{flex-wrap:wrap;padding:10px 14px;gap:10px}
+  .search{order:3;max-width:none;flex-basis:100%}
+  nav{display:flex;overflow-x:auto;padding:8px;gap:6px;border-right:0;border-bottom:1px solid var(--line)}
+  .navlabel,.navnote,.part .bar{display:none}
+  .part{flex:0 0 auto;width:auto;margin:0;padding:8px 12px}
+  #drawer{top:auto;height:50vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%)}
+  #splash{inset:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+
+<section id="hub">
+  <div class="hub-inner">
+    <div class="kicker">U.S. immigration forms, explained</div>
+    <h1 class="hub-title" id="hubT"></h1>
+    <p class="sub">Pick a form. Every box is mapped from the official USCIS edition: click it, the camera flies in, and you get what goes there, the traps, and a sample answer.</p>
+    <div class="forms" id="formCards"></div>
+    <p class="fine">An educational guide, not legal advice. Always check the current edition and instructions at uscis.gov.</p>
+  </div>
+</section>
+
+<section id="intro" class="gone"><div class="intro-inner" id="introInner"></div></section>
+
+<div id="app">
+  <header>
+    <button class="homebtn" id="homeBtn" title="Back to all forms"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>Home</span></button>
+    <div class="fmenu" id="fmenu"><button id="fmBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Forms <span style="font-size:10px">▾</span></button><div class="dd" id="fmDD"></div></div>
+    <div class="logo" id="logo"></div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Find a box… try “passport” or “one year”" autocomplete="off">
+    </div>
+    <div class="prog">
+      <svg class="ring" viewBox="0 0 36 36"><circle class="bgc" cx="18" cy="18" r="15"/><circle class="fg" id="ringFg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg>
+      <span id="progTxt">0 / 0 boxes</span>
+    </div>
+    <button class="tourbtn" id="tourBtn">▶ Guided tour</button>
+  </header>
+  <nav id="nav"><div class="navlabel">Parts of the form</div></nav>
+  <main id="stage">
+    <div id="cam"></div>
+    <div id="ret"><i></i><i></i><i></i><i></i></div>
+    <div class="hint">Click any box to zoom in. <b>Scroll</b> to move down the page.</div>
+  </main>
+</div>
+
+<aside id="drawer">
+  <div class="tourbar" id="tourBar"></div>
+  <div class="dtop">
+    <div class="crumb" id="crumb"></div>
+    <button class="ib" id="closeBtn" title="Zoom out (Esc)">✕</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dnav">
+    <button id="prevBtn">← Previous</button>
+    <button class="nx" id="nextBtn">Next box →</button>
+  </div>
+</aside>
+<div id="splash"><div></div></div>
+
+<script>
+/* ================= CONTENT ================= */
+// F(num, label, span, what, tips[], example, warning, opts)
+function F(n,l,s,w,t,e,x,o){if(x&&typeof x==="object"){o=x;x=""}return Object.assign({n,l,s,w,t:t||[],e:e||"",x:x||""},o||{})}
+const YN=["No","Yes"];
+const P589=[
+{id:"a1",code:"Part A.I",name:"Information About You",sections:[
+ {title:"Page 1 · Before Part A.I",fields:[
+  F("NOTE","Check this box if you also want to apply for withholding of removal under the Convention Against Torture.",12,"A single checkbox at the very top of page 1. Checking it asks the government to consider protection under the Convention Against Torture (CAT) as well as asylum and withholding of removal under the INA.",["Check it if you fear torture by, or with the acquiescence of, a public official, such as police who look the other way.","CAT protection can be available even when asylum is barred, for example by the one-year filing deadline.","Make sure Part B, Question 4 (fear of torture) lines up with this choice."],"☒ Checked","",{raw:true,checks:["Also apply under the Convention Against Torture"],h:64})
+ ]},
+ {title:"Part A.I. Information About You",fields:[
+  F("1","Alien Registration Number(s) (A-Number) (if any)",4,"Your nine-digit A-Number, if the government has ever given you one. It appears on Notices to Appear, earlier immigration paperwork, work permits and many USCIS notices.",["Write it as nine digits; add a leading zero if yours has eight.","If you have more than one A-Number, list every one.","No A-Number? Write \"None\" rather than leaving it blank."],"A 012 345 678"),
+  F("2","U.S. Social Security Number (if any)",4,"Your Social Security Number, only if the Social Security Administration actually issued one to you.",["Never invent or borrow a number.","An ITIN is not a Social Security Number. Don't put it here.","If you have none, write \"None\"."],"None"),
+  F("3","USCIS Online Account Number (if any)",4,"The number tied to your USCIS online account, if you have created one.",["You'll find it in your USCIS online account profile.","It's different from your A-Number and from a receipt number."],"None"),
+  F("4","Complete Last Name",4,"Your current legal last name (family name), spelled exactly as on your passport or main identity document.",["Include every part of a compound surname, such as both paternal and maternal surnames.","Use the same spelling throughout the form and on every supporting document."],"GARCÍA LÓPEZ"),
+  F("5","First Name",4,"Your current legal first (given) name.",["Match your passport spelling.","Nicknames and other names go in Item 7, not here."],"MARÍA"),
+  F("6","Middle Name",4,"Your middle name, if you have one.",["If you have no middle name, write \"None\" or \"N/A\"."],"ELENA"),
+  F("7","What other names have you used (include maiden name and aliases)?",12,"Every other name you've gone by: maiden names, names from earlier marriages, aliases, and different spellings or transliterations.",["Include alternate spellings that appear on any document, even if a clerk made the mistake.","Name differences between documents are a common source of questions, so be complete.","If there are none, write \"None\"."],"MARÍA GARCÍA; MARIA E. GARCIA"),
+  F("8","Residence in the U.S. (where you physically reside): Street Number and Name, Apt. Number, City, State, Zip Code, Telephone Number",12,"The address where you actually live right now in the United States, plus a phone number where you can be reached. The form notes that you must be residing in the United States to submit it.",["Give the place where you physically live, not a P.O. box.","If you move after filing, report your new address within ten days: to USCIS, and also to the immigration court if you're in proceedings.","Missing a notice because your address is out of date can mean a missed interview or hearing."],"45 Oak St, Apt 2B, Hempstead, NY 11550 · (516) 555-0142","A missed interview, biometrics appointment or hearing can lead to dismissal, referral to court, or even an order of removal in your absence.",{h:72}),
+  F("9","Mailing Address in the U.S. (if different than the address in Item Number 8): In Care Of (if applicable), Telephone Number, Street Number and Name, Apt. Number, City, State, Zip Code",12,"A different address where you reliably receive mail, if mail shouldn't go to your residence.",["Fill this in only if mail should go somewhere else, such as a relative's home.","Use \"In Care Of\" when the mail will be addressed to someone else's name.","If it's the same as Item 8, write \"Same\" or \"N/A\"."],"Same as residence","",{h:72}),
+  F("10","Sex",3,"Check Male or Female.",["Answer consistently with your identity documents, or be ready to explain any difference."],"☒ Female","",{checks:["Male","Female"]}),
+  F("11","Marital Status",9,"Check single, married, divorced or widowed as of today.",["\"Married\" includes marriages performed abroad that are legally valid where they took place.","If you're married, you'll fill in the spouse section in Part A.II."],"☒ Married","",{checks:["Single","Married","Divorced","Widowed"]}),
+  F("12","Date of Birth (mm/dd/yyyy)",4,"Your date of birth in U.S. order: month, then day, then year.",["Many countries write the day first, so make sure you haven't flipped them.","Use the same date that appears on your passport or birth certificate."],"03/14/1992"),
+  F("13","City and Country of Birth",8,"The town or city, and the country, where you were born.",["If borders or country names have changed since your birth, you can note both the old and current names."],"San Pedro Sula, Honduras"),
+  F("14","Present Nationality (Citizenship)",3,"The country or countries you are a citizen of right now.",["List every citizenship you hold.","If you're stateless, write \"Stateless\"."],"Honduras"),
+  F("15","Nationality at Birth",3,"Your citizenship when you were born.",["Usually the same as Item 14, unless you've gained or lost a nationality since."],"Honduras"),
+  F("16","Race, Ethnic, or Tribal Group",3,"The racial, ethnic or tribal group you identify with.",["Be specific where it matters to your claim, for example \"Garifuna\" rather than a broad category.","If your claim rests on ethnicity, this should match your written statement."],"Garifuna"),
+  F("17","Religion",3,"Your religion, if any.",["Be specific: the denomination matters if religion is part of your claim.","\"None\" is a valid answer."],"Evangelical Christian"),
+  F("18","Check the box, a through c, that applies",12,"Tells the government whether you are, or have been, in Immigration Court proceedings.",["a: you have never been in Immigration Court proceedings.","b: you are in proceedings now. Your application then goes to the immigration court, not to USCIS.","c: you aren't in proceedings now but have been in the past."],"☒ a. I have never been in Immigration Court proceedings.","Checking the wrong box can send your application to the wrong place. If you've ever received a Notice to Appear, ask a lawyer how to answer.",{checks:["a. Never been in Immigration Court proceedings","b. Now in proceedings","c. Not now, but have been in the past"],h:72}),
+  F("19a","When did you last leave your country? (mm/dd/yyyy)",6,"The date you most recently left your country of nationality.",["This date anchors your travel timeline, so keep it consistent with Item 19c and Part C."],"01/05/2024"),
+  F("19b","What is your current I-94 Number, if any?",6,"Your Arrival/Departure Record number, if you were admitted with one.",["Most travelers can look up their I-94 on U.S. Customs and Border Protection's website.","If you entered without inspection, write \"None\"."],"None"),
+  F("19c","List each entry into the U.S. beginning with your most recent entry. List date (mm/dd/yyyy), place, and your status for each entry. Date · Place · Status · Date Status Expires",12,"A complete history of every time you've entered the United States, newest first. The first row also asks when the status from that entry expires.",["Include short visits from years ago, not only the latest entry.","\"Status\" means how you entered, such as B-2 visitor, F-1 student, parole, or EWI (entry without inspection).","The form gives three rows; attach additional sheets if you need more."],"02/11/2024 · Hidalgo, TX · EWI · N/A","Your last arrival date drives the one-year filing deadline in Part C, Question 5. Get it right.",{h:100,lines:true}),
+  F("20","What country issued your last passport or travel document?",4,"The country that issued your most recent passport or travel document.",["Answer even if that document has expired or been lost."],"Honduras"),
+  F("21","Passport Number · Travel Document Number",4,"The number of that passport or, if you had a travel document instead, the travel document number.",["Copy the number character by character.","If you never had either, write \"None\"."],"P1234567"),
+  F("22","Expiration Date (mm/dd/yyyy)",4,"When that passport or travel document expires, or expired.",["An expired passport is still worth listing, and a copy helps prove your identity."],"08/22/2029"),
+  F("23","What is your native language (include dialect, if applicable)?",5,"The language you grew up speaking, with the dialect if relevant.",["This helps arrange the right interpreter for an interview or hearing."],"Spanish (Honduran)"),
+  F("24","Are you fluent in English?",3,"Yes or No.",["Be honest. Saying yes and then struggling at an interview creates problems.","For USCIS interviews you may need to bring your own interpreter, depending on current policy."],"☒ No","",{checks:YN}),
+  F("25","What other languages do you speak fluently?",4,"Any other languages you speak well.",["Include Indigenous languages and regional dialects."],"Garifuna")
+ ]}
+]},
+{id:"a2",code:"Part A.II",name:"Your Spouse",sections:[
+ {title:"Part A.II. Information About Your Spouse and Children",fields:[
+  F("Office use","For EOIR use only · For USCIS use only (Action, Interview Date, Asylum Officer ID No., Decision, Approval / Denial / Referral Date)",12,"Boxes at the top of page 2 reserved for the immigration court (EOIR) and USCIS.",["Leave them completely blank. Officials fill them in."],"(Leave blank)","",{raw:true,h:56}),
+  F("Your spouse","☐ I am not married. (Skip to Your Children below.)",12,"Check this if you don't have a spouse, then jump to the children section.",["If you're married, leave it unchecked and fill in Items 1 to 24.","Divorced or widowed? You're not currently married, so check it, and make sure Item 11 in Part A.I matches."],"☐ (Married, so left unchecked)","",{raw:true,checks:["I am not married"],h:56})
+ ]},
+ {title:"Your spouse",fields:[
+  F("1","Alien Registration Number (A-Number) (if any)",3,"Your spouse's A-Number, if they have one.",["Write \"None\" if not applicable."],"None"),
+  F("2","Passport/ID Card Number (if any)",3,"Your spouse's passport or national ID card number.",[],"P7654321"),
+  F("3","Date of Birth (mm/dd/yyyy)",3,"Your spouse's date of birth, month first.",[],"07/02/1990"),
+  F("4","U.S. Social Security Number (if any)",3,"Your spouse's Social Security Number, if one was issued.",[],"None"),
+  F("5","Complete Last Name",3,"Your spouse's legal last name.",["Spell it exactly as on their passport."],"MEJÍA"),
+  F("6","First Name",3,"Your spouse's first name.",[],"CARLOS"),
+  F("7","Middle Name",3,"Your spouse's middle name, if any.",[],"ANDRÉS"),
+  F("8","Other names used (include maiden name and aliases)",3,"Any other names your spouse has used.",[],"None"),
+  F("9","Date of Marriage (mm/dd/yyyy)",4,"The date you married.",["Your marriage certificate should show this same date."],"12/10/2015"),
+  F("10","Place of Marriage",4,"The city and country where you married.",[],"La Ceiba, Honduras"),
+  F("11","City and Country of Birth",4,"Where your spouse was born.",[],"Tela, Honduras"),
+  F("12","Nationality (Citizenship)",4,"Your spouse's citizenship.",[],"Honduras"),
+  F("13","Race, Ethnic, or Tribal Group",4,"Your spouse's racial, ethnic or tribal group.",[],"Garifuna"),
+  F("14","Sex",4,"Check Male or Female.",[],"☒ Male","",{checks:["Male","Female"]}),
+  F("15","Is this person in the U.S.?",12,"If yes, you complete Blocks 16 to 24. If no, you write where your spouse is now.",["Only a spouse who is in the U.S. can be included in this application.","If you're granted asylum, a spouse abroad may be able to follow later through a separate petition."],"☒ Yes (Complete Blocks 16 to 24.)","",{checks:["Yes (Complete Blocks 16 to 24.)","No (Specify location)"]}),
+  F("16","Place of last entry into the U.S.",3,"Where your spouse last entered: a port of entry, airport or border area.",[],"Hidalgo, TX"),
+  F("17","Date of last entry into the U.S. (mm/dd/yyyy)",3,"The date of that last entry.",[],"02/11/2024"),
+  F("18","I-94 Number (if any)",3,"Your spouse's Arrival/Departure Record number.",[],"None"),
+  F("19","Status when last admitted (Visa type, if any)",3,"How your spouse entered: visa type, parole, or EWI (entry without inspection).",[],"EWI"),
+  F("20","What is your spouse's current status?",3,"Your spouse's immigration status today.",["\"None\" or \"No status\" is an acceptable answer."],"None"),
+  F("21","What is the expiration date of his/her authorized stay, if any? (mm/dd/yyyy)",3,"When your spouse's permitted stay ends or ended.",["Write \"N/A\" if there's no authorized stay."],"N/A"),
+  F("22","Is your spouse in Immigration Court proceedings?",3,"Yes or No.",["If yes, your cases may be handled together; tell your lawyer."],"☒ No","",{checks:YN}),
+  F("23","If previously in the U.S., date of previous arrival (mm/dd/yyyy)",3,"An earlier arrival date, if your spouse was in the U.S. before this most recent entry.",[],"N/A"),
+  F("24","If in the U.S., is your spouse to be included in this application?",12,"Whether to include your spouse as a dependent (derivative) on your application.",["If included, your spouse receives asylum if you're granted it.","Each family member you include generally needs their own copy of the application and a photo; follow the current instructions."],"☒ Yes","",{checks:YN})
+ ]}
+]},
+{id:"a2c",code:"Part A.II",name:"Your Children",sections:[
+ {title:"Your Children. List all of your children, regardless of age, location, or marital status.",fields:[
+  F("No children","☐ I do not have any children. (Skip to Part A.III.)",6,"Check this only if you have no children at all.",["Stepchildren and adopted children count as children; if in doubt, list them."],"☐ (Has children, so left unchecked)","",{raw:true,checks:["I do not have any children"]}),
+  F("Children","☐ I have children. Total number of children: ___",6,"Check it and give the total number of your children: every child, whatever their age, location or marital status.",["Include adult, married and stepchildren, and children living outside the U.S.","The form has room for four children. Use Supplement A or extra sheets if you have more."],"☒ I have children. Total: 2","",{raw:true,checks:["I have children"]})
+ ]},
+ {title:"Child (this block repeats for up to four children, on pages 2 and 3)",fields:[
+  F("1","Alien Registration Number (A-Number) (if any)",3,"This child's A-Number, if any.",[],"None"),
+  F("2","Passport/ID Card Number (if any)",3,"This child's passport or ID card number.",[],"H00998877"),
+  F("3","Marital Status (Married, Single, Divorced, Widowed)",3,"This child's marital status.",["A child must be unmarried, and under 21, to be included as a dependent."],"Single"),
+  F("4","U.S. Social Security Number (if any)",3,"This child's Social Security Number, if one was issued.",[],"None"),
+  F("5","Complete Last Name",3,"The child's legal last name.",[],"MEJÍA GARCÍA"),
+  F("6","First Name",3,"The child's first name.",[],"SOFÍA"),
+  F("7","Middle Name",3,"The child's middle name, if any.",[],"None"),
+  F("8","Date of Birth (mm/dd/yyyy)",3,"The child's date of birth.",["If the child is close to turning 21, get legal advice about age-out protections."],"04/18/2017"),
+  F("9","City and Country of Birth",3,"Where the child was born.",[],"La Ceiba, Honduras"),
+  F("10","Nationality (Citizenship)",3,"The child's citizenship.",["A child born in the U.S. is a U.S. citizen. List them, but they aren't included as dependents."],"Honduras"),
+  F("11","Race, Ethnic, or Tribal Group",3,"The child's racial, ethnic or tribal group.",[],"Garifuna"),
+  F("12","Sex",3,"Check Male or Female.",[],"☒ Female","",{checks:["Male","Female"]}),
+  F("13","Is this child in the U.S.?",12,"If yes, complete Blocks 14 to 21. If no, write where the child is now.",["Only children in the U.S. can be included in this application."],"☒ Yes (Complete Blocks 14 to 21.)","",{checks:["Yes (Complete Blocks 14 to 21.)","No (Specify location)"]}),
+  F("14","Place of last entry into the U.S.",3,"Where the child last entered.",[],"Hidalgo, TX"),
+  F("15","Date of last entry into the U.S. (mm/dd/yyyy)",3,"The date of that entry.",[],"02/11/2024"),
+  F("16","I-94 Number (if any)",3,"The child's Arrival/Departure Record number.",[],"None"),
+  F("17","Status when last admitted (Visa type, if any)",3,"How the child entered.",[],"EWI"),
+  F("18","What is your child's current status?",4,"The child's immigration status today.",[],"None"),
+  F("19","What is the expiration date of his/her authorized stay, if any? (mm/dd/yyyy)",4,"When the child's permitted stay ends or ended.",[],"N/A"),
+  F("20","Is your child in Immigration Court proceedings?",4,"Yes or No.",[],"☒ No","",{checks:YN}),
+  F("21","If in the U.S., is this child to be included in this application?",12,"Whether to include this child as a dependent.",["Included children receive asylum if you're granted it.","An unmarried child under 21 can be included; a child who is married or 21 or older may need to file their own application."],"☒ Yes","",{checks:YN})
+ ]}
+]},
+{id:"a3",code:"Part A.III",name:"Your Background",sections:[
+ {title:"Part A.III. Information About Your Background",fields:[
+  F("1","List your last address where you lived before coming to the United States. If this is not the country where you fear persecution, also list the last address in the country where you fear persecution. (Number and Street, City/Town, Department, Province, or State, Country, Dates From/To)",12,"Your final home before the U.S. and, separately, your last home in the country you fear, if those are different.",["Street address only if available; city, region and country are required.","Give dates as month and year: from and to.","Use Supplement B or extra sheets if you need more space."],"Barrio El Centro, Calle 4 · La Ceiba · Atlántida · Honduras · 06/2016–01/2024",{h:90,lines:true}),
+  F("2","Provide the following information about your residences during the past 5 years. List your present address first.",12,"Every place you've lived over the last five years, newest first, with no gaps in the dates.",["Your current U.S. address goes in the first row.","Short stays count, such as months in a shelter or with relatives while in hiding.","Gaps in the timeline invite questions."],"45 Oak St · Hempstead · NY · USA · 02/2024–Present",{h:96,lines:true}),
+  F("3","Provide the following information about your education, beginning with the most recent school that you attended. (Name of School, Type of School, Location, Attended From/To)",12,"The schools you attended, newest first.",["Include primary, secondary, university and vocational schools.","Approximate dates are fine if you mark them as approximate."],"Instituto San Isidro · Secondary · La Ceiba · 02/2005–11/2009",{h:84,lines:true}),
+  F("4","Provide the following information about your employment during the past 5 years. List your present employment first. (Name and Address of Employer, Your Occupation, Dates From/To)",12,"Every job over the last five years, newest first.",["Include self-employment and informal work.","If your work is linked to your claim, such as journalism or activism, make sure your statement matches.","Write \"Unemployed\" for gaps rather than leaving them out."],"Self-employed, Mercado Municipal, La Ceiba · Vendor · 03/2018–01/2024",{h:84,lines:true}),
+  F("5","Provide the following information about your parents and siblings (brothers and sisters). Check the box if the person is deceased. (Mother, Father, Siblings: Full Name, City/Town and Country of Birth, Current Location)",12,"Your mother, your father and each sibling: full name, birthplace and where they are now.",["Check \"Deceased\" instead of leaving a row empty.","If you don't know where someone is now, write \"Unknown\".","The form has rows for four siblings. Half-siblings count, and you can use Supplement B for more."],"Mother · ANA LÓPEZ · Tela, Honduras · La Ceiba, Honduras",{h:116,lines:true,checks:["Deceased"]})
+ ]}
+]},
+{id:"b",code:"Part B",name:"Your Application",sections:[
+ {title:"Part B. Information About Your Application",fields:[
+  F("Read first","Instructions at the top of Part B: give a detailed and specific account, attach country-conditions evidence, and note that USCIS may decide without an interview.",12,"Before the questions, the form tells you how to answer. Give specific dates, places and descriptions for each event. Attach documents showing conditions in your country and the facts you rely on, or explain why you can't. It also warns that USCIS may decide your application without an interview and without asking for more evidence.",["Treat what you file now as possibly your only chance to prove your case before USCIS.","Collect country reports, news articles, medical records, police reports, photos and witness letters, with certified English translations.","Use Supplement B or extra sheets for longer answers."],"(Instructions, not an answer box)","This edition says your application and evidence may be your only opportunity to meet your burden of proof before USCIS. Don't count on an interview to fill in the gaps.",{raw:true,h:70}),
+  F("1","Why are you applying for asylum or withholding of removal under section 241(b)(3) of the INA, or for withholding of removal under the Convention Against Torture? I am seeking asylum or withholding of removal based on:",12,"The legal grounds for your claim. Asylum protects people who were persecuted, or fear persecution, on account of race, religion, nationality, political opinion or membership in a particular social group. The Torture Convention box covers CAT protection.",["Check every ground that genuinely applies. Many claims involve more than one.","\"Particular social group\" is the most technical ground and benefits most from a lawyer's input.","Then answer A and B below in detail."],"☒ Political opinion   ☒ Membership in a particular social group   ☒ Torture Convention","",{checks:["Race","Religion","Nationality","Political opinion","Membership in a particular social group","Torture Convention"],h:90}),
+  F("A","Have you, your family, or close friends or colleagues ever experienced harm or mistreatment or threats in the past by anyone? If \"Yes,\" explain in detail: what happened; when; who caused it; and why you believe it occurred.",12,"The heart of a past-persecution claim. If yes, the form asks for four things: what happened, when it happened, who caused it, and why you believe it happened.",["Answer all four points for each incident: what, when, who and why.","Explain the \"why\" by linking the harm to one of the grounds you checked in Question 1.","Keep it consistent with your detailed statement and evidence; small contradictions can hurt credibility."],"Yes. On 03/12/2023 members of a local gang beat me outside my stall after I refused to pay extortion and reported them to police…","Never exaggerate or invent details. A knowingly frivolous application makes you permanently ineligible for immigration benefits.",{checks:YN,h:126,lines:true}),
+  F("B","Do you fear harm or mistreatment if you return to your home country? If \"Yes,\" explain in detail: what harm you fear; who you believe would harm you; and why.",12,"Your fear of future harm. If yes, the form asks what harm you fear, who would cause it, and why you believe you would or could be harmed.",["Explain why you couldn't safely relocate somewhere else in your country.","Explain why your government can't or won't protect you, especially if the harm would come from non-government actors.","Recent threats, harm to family who stayed behind, and country conditions all matter here."],"Yes. The gang keeps asking my mother where I am and has threatened to kill me if I return…","",{checks:YN,h:126,lines:true}),
+  F("2","Have you or your family members ever been accused, charged, arrested, detained, interrogated, convicted and sentenced, or imprisoned in any country other than the United States (including for an immigration law violation)? If \"Yes,\" explain the circumstances and reasons for the action.",12,"Any contact with law enforcement outside the U.S., including when that contact was itself part of your persecution.",["Political arrests and detentions belong here and can support your claim.","Disclose everything. Hiding an arrest is far worse than explaining it."],"Yes. Detained for two days in 2019 after a protest in Tegucigalpa; released without charges.","",{checks:YN,h:110,lines:true}),
+  F("3.A","Have you or your family members ever belonged to or been associated with any organizations or groups in your home country, such as, but not limited to, a political party, student group, labor union, religious organization, military or paramilitary group, civil patrol, guerrilla organization, ethnic group, human rights group, or the press or media?",12,"Memberships and affiliations. If yes, describe each person's level of participation, any leadership or other positions, and how long they were involved.",["Membership can support your claim, for example in an opposition party.","It's also used to screen for bars: military, paramilitary or armed-group service must be disclosed and may need legal review."],"Yes. Member, Comité de Vendedores del Mercado (vendors' association), 2019–2024.","",{checks:YN,h:120,lines:true}),
+  F("3.B","Do you or your family members continue to participate in any way in these organizations or groups? If \"Yes,\" describe current level of participation, positions held, and length of time involved.",12,"Whether that involvement continues today, and in what role.",["Ongoing involvement can support a fear of future harm."],"Yes. My brother remains an active member.","",{checks:YN,h:96,lines:true}),
+  F("4","Are you afraid of being subjected to torture in your home country or any other country to which you may be returned? If \"Yes,\" explain why you are afraid and describe the nature of torture you fear, by whom, and why it would be inflicted.",12,"The Convention Against Torture question. Torture means severe pain or suffering intentionally inflicted by, at the instigation of, or with the consent or acquiescence of a public official.",["You don't need one of the five protected grounds for this claim.","Explain any link to officials, including police who cooperate with or ignore the people who would harm you.","Match this answer to the checkbox at the top of page 1."],"Yes. Police in my area cooperate with the gang and have handed over people who reported them.","",{checks:YN,h:110,lines:true})
+ ]}
+]},
+{id:"c",code:"Part C",name:"Additional Information",sections:[
+ {title:"Part C. Additional Information About Your Application",fields:[
+  F("Read first","You should ensure that your explanations are complete and detailed. An asylum officer may adjudicate your application without conducting an interview or requesting additional evidence.",12,"The same warning as in Part B, repeated: your written answers may be all the officer sees.",["Write full explanations for every \"Yes\" answer.","Use Supplement B or extra sheets as needed."],"(Instructions, not an answer box)","",{raw:true,h:56}),
+  F("1","Have you, your spouse, your child(ren), your parents or your siblings ever applied to the U.S. Government for refugee status, asylum, or withholding of removal?",12,"Earlier protection applications by you or close family. If yes, explain the decision and what happened to any status received; say whether you were included in a parent's or spouse's application and give their A-Number.",["If an immigration judge or the Board of Immigration Appeals denied you asylum before, describe what has changed since, in your country or in your own life."],"No.","",{checks:YN,h:96,lines:true}),
+  F("2.A","After leaving the country from which you are claiming asylum, did you or your spouse or child(ren) who are now in the United States travel through or reside in any other country before entering the United States?",12,"Every country you passed through or lived in on your way.",["If yes to 2.A or 2.B, give for each person: the country and length of stay, status there, reasons for leaving, whether they can return to live there lawfully, and whether they applied for refugee status or asylum there, and if not, why not."],"Yes. Traveled through Guatemala (four days) and Mexico (three weeks) without status.","",{checks:YN,h:96,lines:true}),
+  F("2.B","Have you, your spouse, your child(ren), or other family members, such as your parents or siblings, ever applied for or received any lawful status in any country other than the one from which you are now claiming asylum?",12,"Whether you or family ever sought or held status in another country. This edition includes parents and siblings too.",["Permanent status elsewhere can bar asylum under the firm-resettlement rule.","Explain any asylum application made in Mexico or another country, and what happened to it."],"No.","",{checks:YN,h:96,lines:true}),
+  F("3","Have you, your spouse or your child(ren) ever ordered, incited, assisted or otherwise participated in causing harm or suffering to any person because of his or her race, religion, nationality, membership in a particular social group or belief in a particular political opinion?",12,"The persecutor bar. People who took part in persecuting others are generally barred from asylum and withholding.",["If yes, describe each incident and each person's involvement.","Involvement that was forced still needs a careful explanation, so get legal advice before filing."],"No.","Answer truthfully. This is a mandatory bar question and gets close scrutiny.",{checks:YN,h:96,lines:true}),
+  F("4","After you left the country where you were harmed or fear harm, did you return to that country?",12,"Any trips back after you first left.",["If yes, give the dates, purpose and length of each visit.","Going back isn't automatically fatal to a claim, but you must explain it."],"No.","",{checks:YN,h:90,lines:true}),
+  F("5","Are you filing this application more than 1 year after your last arrival in the United States?",12,"The one-year deadline. Asylum generally must be filed within one year of your last arrival unless an exception applies.",["If yes, explain why you didn't file in the first year. The form says this written explanation may be your only chance to have an asylum officer consider your reasons.","Exceptions include changed circumstances and extraordinary circumstances, and you must still file within a reasonable time.","Withholding of removal and CAT protection have no one-year deadline."],"No. Arrived 02/11/2024; filed 11/2024.","Late without a valid exception? Asylum may be barred, but withholding and CAT may still be available. Get legal advice.",{checks:YN,h:100,lines:true}),
+  F("6","Have you or any member of your family included in the application ever committed any crime and/or been arrested, charged, convicted, or sentenced for any crimes in the United States (including for an immigration law violation)?",12,"U.S. criminal history for you and any family member included in the application.",["For each instance give what happened, dates, location, sentence, how long any detention lasted, the reasons, formal charges, and the reason for release.","Attach court records, or explain why they aren't available.","Some crimes bar asylum, so have a lawyer review any record."],"No.","",{checks:YN,h:100,lines:true})
+ ]}
+]},
+{id:"d",code:"Part D",name:"Your Signature",sections:[
+ {title:"Part D. Your Signature",fields:[
+  F("Certification","Certification and WARNING: I certify, under penalty of perjury, that this application and the evidence submitted with it are all true and correct… I certify that I am physically present in the United States or seeking admission at a Port of Entry…",12,"By signing, you swear everything is true, confirm you're in the U.S. or seeking admission at a port of entry, and authorize USCIS to release information from your immigration record needed to decide your case.",["The warning explains that information in the application can be used in removal proceedings, even if you later withdraw it.","A frivolous application brings permanent ineligibility, and \"someone told me to\" is not an excuse.","Missing your biometrics appointment without an excuse can lead to dismissal or referral to court; in court proceedings it can lead to the application being found abandoned."],"(Read carefully before signing)","False statements can bring fines and up to twenty-five years in prison under federal law.",{raw:true,h:80}),
+  F("Name","Print your complete name.",6,"Your full name in Latin letters.",["It should match Part A.I exactly."],"MARÍA ELENA GARCÍA LÓPEZ","",{raw:true}),
+  F("Native","Write your name in your native alphabet.",6,"Your name in your own script, if your language uses a different alphabet.",["Arabic, Cyrillic, Devanagari, Chinese characters and so on. If your language uses the Latin alphabet, repeat your name."],"María Elena García López","",{raw:true}),
+  F("Family help","Did your spouse, parent, or child(ren) assist you in completing this application? If \"Yes,\" list the name and relationship.",12,"Whether close family helped you fill in the form.",["If yes, give each person's name and relationship in the spaces provided."],"☒ No","",{raw:true,checks:YN}),
+  F("Preparer","Did someone other than your spouse, parent, or child(ren) prepare this application?",6,"Whether anyone else prepared it: a lawyer, an accredited representative, a friend or a paid preparer.",["If yes, that person must complete Part E."],"☒ Yes (complete Part E)","",{raw:true,checks:["No","Yes (complete Part E)"]}),
+  F("Counsel list","Asylum applicants may be represented by counsel. Have you been provided with a list of persons who may be available to assist you, at little or no cost, with your asylum claim?",6,"Confirms whether you received a list of free or low-cost legal service providers.",["The immigration courts publish a list of pro bono legal service providers."],"☒ Yes","",{raw:true,checks:YN}),
+  F("Signature","Signature of Applicant (the person in Part A.I.): sign your name so it all appears within the brackets",8,"Your signature.",["Keep the whole signature inside the brackets.","Read every answer, or have it read to you in your language, before signing."],"María E. García","You're signing under penalty of perjury. Know what every answer says.",{raw:true}),
+  F("Date","Date (mm/dd/yyyy)",4,"The date you sign.",[],"11/19/2026","",{raw:true})
+ ]}
+]},
+{id:"e",code:"Part E",name:"Preparer's Declaration",sections:[
+ {title:"Part E. Declaration of Person Preparing Form, if Other Than Applicant, Spouse, Parent, or Child",fields:[
+  F("Declaration","I declare that I have prepared this application at the request of the person named in Part D… and that the completed application was read to the applicant in his or her native language or a language he or she understands…",12,"The preparer confirms they prepared the form at your request, based on information they knew or that you gave them, and that it was read back to you in a language you understand before you signed it in their presence.",["Preparers who knowingly put false information on the form face civil and criminal penalties."],"(Declaration text)","",{raw:true,h:64}),
+  F("Sig","Signature of Preparer",6,"The preparer's signature.",[],"J. Smith","",{raw:true}),
+  F("Print","Print Complete Name of Preparer",6,"The preparer's full name.",[],"JOHN SMITH, ESQ.","",{raw:true}),
+  F("Phone","Daytime Telephone Number",4,"The preparer's daytime phone number.",[],"(631) 555-0199","",{raw:true}),
+  F("Address","Address of Preparer: Street Number and Name, Apt. Number, City, State, Zip Code",8,"The preparer's full mailing address.",[],"100 Main St, Suite 4, Hauppauge, NY 11788","",{raw:true}),
+  F("G-28","Select this box if Form G-28 is attached. (To be completed by an attorney or accredited representative, if any.)",4,"Lawyers and accredited representatives check this when they attach Form G-28, the Notice of Entry of Appearance.",["Friends or paid preparers who aren't attorneys or accredited representatives leave this blank."],"☒ Form G-28 attached","",{raw:true,checks:["G-28 attached"]}),
+  F("Bar #","Attorney State Bar Number (if applicable)",4,"The attorney's state bar number.",[],"NY 1234567","",{raw:true}),
+  F("Rep acct","Attorney or Accredited Representative USCIS Online Account Number (if any)",4,"The representative's USCIS online account number.",[],"None","",{raw:true})
+ ]}
+]},
+{id:"fg",code:"Parts F & G",name:"Interview & Hearing",sections:[
+ {title:"Part F. To Be Completed at Asylum Interview, if Applicable",fields:[
+  F("Oath","I swear (affirm) that I know the contents of this application… that they are ☐ all true or ☐ not all true to the best of my knowledge and that correction(s) numbered __ to __ were made by me or at my request.",12,"Completed only at an asylum interview with a USCIS asylum officer. You swear to the contents and note any corrections made during the interview.",["Don't fill in or sign any of Part F when you file.","At the interview you can correct mistakes; the corrections are numbered and listed here."],"(Leave blank until the interview)","Signing Part F early is a common mistake. Leave the whole part blank.",{raw:true,checks:["All true","Not all true"],h:80}),
+  F("F-sign","Signature of Applicant · Date (mm/dd/yyyy) · Write Your Name in Your Native Alphabet · Signature of Asylum Officer",12,"Signed and dated in front of the asylum officer, who signs too.",["Bring your interpreter and your original documents to the interview."],"(At interview)","",{raw:true,h:64})
+ ]},
+ {title:"Part G. To Be Completed at Removal Hearing, if Applicable",fields:[
+  F("Oath","I swear (affirm) that I know the contents of this application… ☐ all true or ☐ not all true… correction(s) numbered __ to __ were made by me or at my request.",12,"Completed only at a hearing before an immigration judge, if your case is in immigration court.",["Leave it blank when you file."],"(Leave blank until the hearing)","",{raw:true,checks:["All true","Not all true"],h:80,key:"G-oath"}),
+  F("G-sign","Signature of Applicant · Date (mm/dd/yyyy) · Write Your Name in Your Native Alphabet · Signature of Immigration Judge",12,"Signed in front of the immigration judge, who signs too.",[],"(At hearing)","",{raw:true,h:64})
+ ]}
+]},
+{id:"sup",code:"Supplements",name:"Supplements A & B",sections:[
+ {title:"Supplement A. List All of Your Children, Regardless of Age or Marital Status",fields:[
+  F("A-Number","A-Number (If available)",6,"Your own A-Number, the applicant's, so the page can be matched to your file.",[],"A 012 345 678","",{raw:true}),
+  F("Date","Date",6,"The date you complete this page.",[],"11/19/2026","",{raw:true,key:"SA-date"}),
+  F("Name","Applicant's Name",6,"Your name, as the main applicant.",[],"MARÍA ELENA GARCÍA LÓPEZ","",{raw:true,key:"SA-name"}),
+  F("Sign","Applicant's Signature",6,"You sign each supplement page.",[],"María E. García","",{raw:true,key:"SA-sign"}),
+  F("Children 5+","Child blocks, Items 1 to 21 (same as in Part A.II)",12,"Used only if you have more than four children. Each block asks the same twenty-one questions as the child blocks in Part A.II.",["Copy the page as many times as you need, and attach extra pages and documentation."],"(Fifth child onward)","",{raw:true,h:64})
+ ]},
+ {title:"Supplement B. Additional Information About Your Claim to Asylum",fields:[
+  F("Header","A-Number (if available) · Date · Applicant's Name · Applicant's Signature",12,"The same identifying header as Supplement A.",[],"A 012 345 678 · 11/19/2026 · MARÍA E. GARCÍA LÓPEZ","",{raw:true,key:"SB-head"}),
+  F("Part / Q","Part · Question",4,"Which part and question you're continuing, such as Part B, Question 1.A.",["One question per page keeps things clear for the officer."],"Part B · Question A","",{raw:true}),
+  F("Continue","Continuation text",8,"Room for the rest of any answer that didn't fit on the main form.",["Copy and complete as many pages as you need.","Many applicants also attach a longer personal declaration; make sure every version tells the same story."],"(continued) …after the attack I moved to my aunt's house in Tela, but on 06/02/2023 two men came looking for me…","",{raw:true,h:96,lines:true})
+ ]}
+]}
+];
+
+/* ===== I-130 helpers ===== */
+const KIND={
+ careof:["In Care Of Name",6,(w)=>`The name of the person who receives mail at this address for ${w}, if mail goes to someone else's home.`,["Leave it blank if the mail is addressed directly to this person."]],
+ street:["Street Number and Name",8,(w)=>`The house or building number and street name for ${w}.`,["Write it the way the post office would.","If an address abroad has no street number or name, the form tells you when to leave it blank."]],
+ unit:["Apt. / Ste. / Flr. (select one and give the number)",4,(w)=>`If the address has a unit, select Apt., Ste. or Flr. and enter the number.`,["Leave it blank for a house with no unit number."]],
+ city:["City or Town",4,(w)=>`The city or town for ${w}.`,[]],
+ state:["State",2,(w)=>`The two-letter U.S. state abbreviation.`,["Leave it blank for an address outside the United States."]],
+ zip:["ZIP Code",2,(w)=>`The U.S. ZIP code.`,["Use the USPS ZIP Code Lookup if you're unsure.","Leave it blank for an address outside the United States."]],
+ province:["Province",4,(w)=>`The province, region or department, for an address outside the United States.`,["Leave it blank for a U.S. address."]],
+ postal:["Postal Code",4,(w)=>`The postal code, for an address outside the United States.`,["Leave it blank for a U.S. address."]],
+ country:["Country",4,(w)=>`The country for ${w}.`,["Write the full country name, even for the United States."]]
+};
+function AD(num,ctx,kinds,ex,o){return kinds.map((k,i)=>{const L=String.fromCharCode(97+i),K=KIND[k];
+ return F(num+"."+L,K[0],K[1],K[2](ctx),(o&&o[k])?[o[k]].concat(K[3]):K[3],(ex&&ex[k])||"")})}
+function NM(num,who,ex,extra){return [
+ F(num+".a","Family Name (Last Name)",4,`The family name (last name) of ${who}.`,(extra||["Spell it exactly as on the passport or birth certificate.","Include every part of a compound surname."]),ex[0]),
+ F(num+".b","Given Name (First Name)",4,`The given name (first name) of ${who}.`,["Match the spelling on official documents."],ex[1]),
+ F(num+".c","Middle Name",4,`The middle name of ${who}, if any.`,["Write \"N/A\" or \"None\" if there isn't one."],ex[2])]}
+const MS=["Single, Never Married","Married","Divorced","Widowed","Separated","Annulled"];
+const SEX=["Male","Female"];
+const USA={street:"88 Maple Ave",unit:"",city:"Huntington",state:"NY",zip:"11743",province:"",postal:"",country:"United States"};
+const IND={street:"House 12, Model Town",unit:"",city:"Jalandhar",state:"",zip:"",province:"Punjab",postal:"144003",country:"India"};
+
+const P130=[
+{id:"o",code:"Page 1",name:"Office & Attorney Boxes",sections:[
+ {title:"For USCIS Use Only",fields:[
+  F("USCIS use","For USCIS Use Only: A-Number, Fee Stamp, Action Stamp, receipt status, Section of Law/Visa Category, Priority Date, remarks and adjudicating office",12,"The shaded block at the top of page 1 is filled in by USCIS: receipt stamps, the visa category it assigns (for example IR-1 for the spouse of a U.S. citizen), the priority date and its review notes.",["Leave the whole block blank.","Your priority date, usually the date USCIS receives the petition, later appears on your receipt notice. It matters for relatives in waiting-list categories."],"(Leave blank)","",{raw:true,h:96})
+ ]},
+ {title:"To be completed by an attorney or accredited representative (if any)",fields:[
+  F("G-28","Select this box if Form G-28 is attached.",3,"The attorney or accredited representative checks this when they attach Form G-28, Notice of Entry of Appearance.",["Petitioners filing on their own leave this blank."],"☒ G-28 attached","",{raw:true,checks:["G-28 attached"]}),
+  F("Volag","Volag Number (if any)",3,"The voluntary agency (Volag) number of a recognized organization, for an accredited representative.",["Most private attorneys leave it blank."],"N/A","",{raw:true}),
+  F("Bar #","Attorney State Bar Number (if applicable)",3,"The attorney's state bar number.",[],"NY 1234567","",{raw:true}),
+  F("Rep acct","Attorney or Accredited Representative USCIS Online Account Number (if any)",3,"The representative's USCIS online account number.",[],"None","",{raw:true}),
+  F("Start","START HERE: Type or print in black ink. If you need extra space, use Part 9. Additional Information.",12,"The filing instruction above Part 1.",["Use black ink if filing on paper.","Any answer that doesn't fit goes in Part 9, and you can copy that page as many times as you need."],"(Instruction)","",{raw:true,h:56})
+ ]}
+]},
+{id:"p1",code:"Part 1",name:"Relationship",sections:[
+ {title:"Part 1. Relationship (You are the Petitioner. Your relative is the Beneficiary)",fields:[
+  F("1","I am filing this petition for my (Select only one box): Spouse · Parent · Brother/Sister · Child",12,"Who the beneficiary is to you. You, the petitioner, are the U.S. citizen or lawful permanent resident; the beneficiary is the relative who will immigrate.",["U.S. citizens can file for a spouse, a child, a parent, or a brother or sister. Parents and siblings require the citizen to be at least 21.","Lawful permanent residents can file only for a spouse or an unmarried son or daughter.","File a separate I-130 for each relative."],"☒ Spouse","The relationship must be real and legally valid. USCIS investigates claimed relationships.",{checks:["Spouse","Parent","Brother/Sister","Child"]}),
+  F("2","If you are filing this petition for your child or parent, select the box that describes your relationship (Select only one box)",12,"How the parent–child relationship came about, which decides the evidence you need.",["Born to married parents: usually just the birth certificate.","Stepchild or stepparent: the marriage creating the step-relationship must have happened before the child turned 18.","Born to unmarried parents: extra proof may be needed, such as legitimation or a genuine father–child relationship.","Adopted (not an orphan or Hague adoptee): generally the adoption must have happened before age 16, with two years of legal custody and living together."],"N/A (filing for spouse)","",{checks:["Born to parents married to each other","Stepchild/Stepparent","Born to parents not married to each other","Adopted (not Orphan or Hague)"],h:84}),
+  F("3","If the beneficiary is your brother/sister, are you related by adoption?",6,"Only for sibling petitions: whether the sibling relationship comes through adoption.",["Siblings must share at least one parent; adoption-based sibling relationships have their own rules and evidence."],"N/A","",{checks:["Yes","No"]}),
+  F("4","Did you gain lawful permanent resident status or citizenship through adoption?",6,"Whether your own status came from being adopted.",["Someone who gained status through adoption generally can't petition for their birth parents or birth siblings."],"☒ No","",{checks:["Yes","No"]})
+ ]}
+]},
+{id:"p2a",code:"Part 2",name:"You: Identity & Addresses",sections:[
+ {title:"Part 2. Information About You (Petitioner)",fields:[
+  F("1","Alien Registration Number (A-Number) (if any)",4,"Your A-Number, if you have one. Lawful permanent residents and naturalized citizens usually do.",["It's on your green card, naturalization certificate and most USCIS notices.","U.S.-born citizens usually have none, so leave it blank."],"A- 098765432"),
+  F("2","USCIS Online Account Number (if any)",4,"Your USCIS online account number, if you have one.",["You'll find it in your USCIS online account profile."],"None"),
+  F("3","U.S. Social Security Number (if any)",4,"Your Social Security Number.",["Write the digits only."],"123-45-6789"),
+  ...NM("4","you, the petitioner",["SINGH","HARPREET",""]),
+ ]},
+ {title:"Other Names Used (if any): all other names you have ever used, including aliases, maiden name, and nicknames",fields:[
+  ...NM("5","any other name you've used",["KAUR","HARPREET","N/A"],["List each other name: maiden name, prior married names, aliases and nicknames.","Use Part 9 if you have more than one."]),
+ ]},
+ {title:"Other Information",fields:[
+  F("6","City/Town/Village of Birth",6,"Where you were born.",[],"Ludhiana"),
+  F("7","Country of Birth",6,"The country where you were born.",["Use the country's current name if it has changed, and you can note the old name in Part 9."],"India"),
+  F("8","Date of Birth (mm/dd/yyyy)",6,"Your date of birth, month first.",["Double-check you haven't put the day first."],"09/16/1994"),
+  F("9","Sex",6,"Select Male or Female.",[],"☒ Female","",{checks:SEX})
+ ]},
+ {title:"Mailing Address (USPS ZIP Code Lookup)",fields:[
+  ...AD("10","your mailing address",["careof","street","unit","city","state","zip","province","postal","country"],Object.assign({careof:""},USA)),
+  F("11","Is your current mailing address the same as your physical address?",12,"Yes or No. If No, enter your physical address in 12.a to 13.b.",["USCIS sends notices to the mailing address, so make sure mail there reaches you."],"☒ Yes","",{checks:["Yes","No"]})
+ ]},
+ {title:"Address History: physical addresses for the last five years, inside or outside the U.S. (current address first if different from mailing address)",fields:[
+  ...AD("12","Physical Address 1",["street","unit","city","state","zip","province","postal","country"],USA),
+  F("13.a","Date From (mm/dd/yyyy)",6,"When you started living at Physical Address 1.",["Your address history should cover the full five years with no gaps."],"06/01/2021"),
+  F("13.b","Date To (mm/dd/yyyy) or PRESENT",6,"When you stopped living there, or \"PRESENT\" if you still do.",[],"PRESENT"),
+  ...AD("14","Physical Address 2",["street","unit","city","state","zip","province","postal","country"],{street:"37-15 82nd St",unit:"Apt. 3",city:"Jackson Heights",state:"NY",zip:"11372",country:"United States"}),
+  F("15.a","Date From (mm/dd/yyyy)",6,"When you started living at Physical Address 2.",["More addresses in five years? Continue in Part 9."],"03/01/2018"),
+  F("15.b","Date To (mm/dd/yyyy)",6,"When you moved out of Physical Address 2.",[],"05/31/2021")
+ ]}
+]},
+{id:"p2b",code:"Part 2",name:"You: Marriage & Parents",sections:[
+ {title:"Your Marital Information",fields:[
+  F("16","How many times have you been married?",4,"The total number of times you've been married, including your current marriage.",["Count annulled marriages too.","If you've never married, write 0."],"1"),
+  F("17","Current Marital Status",8,"Your marital status today.",["If filing for a spouse, this should be Married."],"☒ Married","",{checks:MS}),
+  F("18","Date of Current Marriage (if currently married) (mm/dd/yyyy)",4,"The date of your current marriage.",["It must match your marriage certificate."],"02/14/2025"),
+  F("19.a","Place of Your Current Marriage: City or Town",4,"The city or town where you married.",[],"New York"),
+  F("19.b","State",4,"The U.S. state, if you married in the U.S.",[],"NY"),
+  F("19.c","Province",6,"The province, if you married outside the U.S.",[],""),
+  F("19.d","Country",6,"The country where you married.",[],"United States")
+ ]},
+ {title:"Names of All Your Spouses (if any): current spouse first, then all prior spouses",fields:[
+  ...NM("20","Spouse 1 (your current spouse, if married)",["SINGH","GURPREET",""],["List your current spouse first."]),
+  F("21","Date Marriage Ended (mm/dd/yyyy)",12,"When the marriage to Spouse 1 ended, if it has.",["For a current spouse, write \"N/A\".","For prior marriages, you'll need divorce, annulment or death records showing the marriage ended."],"N/A"),
+  ...NM("22","Spouse 2 (a prior spouse)",["N/A","",""],["A prior spouse, if any. More than two? Continue in Part 9."]),
+  F("23","Date Marriage Ended (mm/dd/yyyy)",12,"When the marriage to Spouse 2 ended.",["Every prior marriage must have legally ended before the current one."],"N/A")
+ ]},
+ {title:"Information About Your Parents · Parent 1's Information",fields:[
+  ...NM("24","Parent 1",["SINGH","BALWINDER",""]),
+  F("25","Date of Birth (mm/dd/yyyy)",4,"Parent 1's date of birth.",["Approximate is acceptable if unknown; note it in Part 9."],"04/03/1965"),
+  F("26","Sex",4,"Select Male or Female.",[],"☒ Male","",{checks:SEX}),
+  F("27","Country of Birth",4,"Parent 1's country of birth.",[],"India"),
+  F("28","City/Town/Village of Residence",6,"Where Parent 1 lives now.",["If deceased, write \"Deceased\"."],"Jalandhar"),
+  F("29","Country of Residence",6,"The country where Parent 1 lives now.",[],"India")
+ ]},
+ {title:"Parent 2's Information",fields:[
+  ...NM("30","Parent 2",["KAUR","JASWINDER",""]),
+  F("31","Date of Birth (mm/dd/yyyy)",4,"Parent 2's date of birth.",[],"11/22/1968"),
+  F("32","Sex",4,"Select Male or Female.",[],"☒ Female","",{checks:SEX}),
+  F("33","Country of Birth",4,"Parent 2's country of birth.",[],"India"),
+  F("34","City/Town/Village of Residence",6,"Where Parent 2 lives now.",[],"Jalandhar"),
+  F("35","Country of Residence",6,"The country where Parent 2 lives now.",[],"India")
+ ]}
+]},
+{id:"p2c",code:"Part 2",name:"You: Status & Employment",sections:[
+ {title:"Additional Information About You (Petitioner)",fields:[
+  F("36","I am a (Select only one box): U.S. Citizen · Lawful Permanent Resident",12,"Your own status, which decides which relatives you can petition for and how fast they can immigrate.",["U.S. citizens: complete Item 37.","Lawful permanent residents: skip to Items 40.a to 41."],"☒ U.S. Citizen","",{checks:["U.S. Citizen","Lawful Permanent Resident"]}),
+  F("37","My citizenship was acquired through (Select only one box): Birth in the United States · Naturalization · Parents",12,"How you became a U.S. citizen.",["Birth in the U.S.: include a birth certificate or U.S. passport.","Naturalization: include your naturalization certificate.","Parents: include a certificate of citizenship or other proof."],"☒ Naturalization","",{checks:["Birth in the United States","Naturalization","Parents"]}),
+  F("38","Have you obtained a Certificate of Naturalization or a Certificate of Citizenship?",12,"Yes or No. If yes, complete 39.a to 39.c.",[],"☒ Yes","",{checks:["Yes","No"]}),
+  F("39.a","Certificate Number",4,"The number printed on your certificate.",["Copy it exactly; it's usually in red at the top right."],"A12345678"),
+  F("39.b","Place of Issuance",4,"Where the certificate was issued, usually a USCIS field office city.",[],"New York, NY"),
+  F("39.c","Date of Issuance (mm/dd/yyyy)",4,"The date on the certificate.",[],"07/04/2024")
+ ]},
+ {title:"If you are a lawful permanent resident, complete Item Numbers 40.a. - 41.",fields:[
+  F("40.a","Class of Admission",3,"The code for how you became a permanent resident, such as IR1, F21, EB2 or AS6.",["It's printed as \"Category\" on your green card."],"N/A (citizen)"),
+  F("40.b","Date of Admission (mm/dd/yyyy)",3,"The date you became a permanent resident (\"Resident Since\" on the card).",[],"N/A"),
+  F("40.c","Place of Admission: City or Town",3,"The port of entry or USCIS office where you were admitted or adjusted status.",[],"N/A"),
+  F("40.d","State",3,"The state of that place of admission.",[],"N/A"),
+  F("41","Did you gain lawful permanent resident status through marriage to a U.S. citizen or lawful permanent resident?",12,"Whether your green card came through a marriage.",["If yes, and you're petitioning for a new spouse within five years of getting that status, you generally must show by clear and convincing evidence that your earlier marriage was genuine, or that it ended because of the prior spouse's death."],"N/A","",{checks:["Yes","No"]})
+ ]},
+ {title:"Employment History: last five years, inside or outside the U.S., current employment first (write \"Unemployed\" in Item 42 if currently unemployed)",fields:[
+  F("42","Employer 1: Name of Employer/Company",12,"Your current employer.",["Self-employed? Write \"Self-employed\" and your business name.","Unemployed? Write \"Unemployed\"."],"Northwind Analytics LLC"),
+  ...AD("43","Employer 1",["street","unit","city","state","zip","province","postal","country"],{street:"250 Park Ave",unit:"Ste. 900",city:"New York",state:"NY",zip:"10177",country:"United States"}),
+  F("44","Your Occupation",4,"Your job title.",[],"Data Analyst"),
+  F("45.a","Date From (mm/dd/yyyy)",4,"When you started this job.",[],"02/01/2026"),
+  F("45.b","Date To (mm/dd/yyyy) or PRESENT",4,"When you left, or \"PRESENT\".",[],"PRESENT"),
+  F("46","Employer 2: Name of Employer/Company",12,"Your previous employer within the last five years.",["More employers? Continue in Part 9."],"Metro Retail Group"),
+  ...AD("47","Employer 2",["street","unit","city","state","zip","province","postal","country"],{street:"40 Main St",city:"Flushing",state:"NY",zip:"11354",country:"United States"}),
+  F("48","Your Occupation",4,"Your job title at Employer 2.",[],"Store Associate"),
+  F("49.a","Date From (mm/dd/yyyy)",4,"When that job started.",[],"06/01/2021"),
+  F("49.b","Date To (mm/dd/yyyy)",4,"When that job ended.",[],"01/15/2026")
+ ]}
+]},
+{id:"p3",code:"Part 3",name:"Biographic Information",sections:[
+ {title:"Part 3. Biographic Information (NOTE: about you, the petitioner)",fields:[
+  F("1","Ethnicity (Select only one box)",6,"Your ethnicity, not the beneficiary's.",["This part is about the petitioner, which is easy to miss."],"☒ Not Hispanic or Latino","",{checks:["Hispanic or Latino","Not Hispanic or Latino"]}),
+  F("2","Race (Select all applicable boxes)",6,"Every race that applies to you.",["You may select more than one."],"☒ Asian","",{checks:["White","Asian","Black or African American","American Indian or Alaska Native","Native Hawaiian or Other Pacific Islander"],h:84}),
+  F("3","Height (Feet · Inches)",4,"Your height in feet and inches.",["Convert from centimeters if needed: 170 cm is about 5 feet 7 inches."],"5 ft 4 in"),
+  F("4","Weight (Pounds)",4,"Your weight in pounds.",["Convert from kilograms by multiplying by 2.2."],"130 lb"),
+  F("5","Eye Color (Select only one box)",4,"Your eye color.",[],"☒ Brown","",{checks:["Black","Blue","Brown","Gray","Green","Hazel","Maroon","Pink","Unknown/Other"],h:84}),
+  F("6","Hair Color (Select only one box)",12,"Your hair color.",[],"☒ Black","",{checks:["Bald (No hair)","Black","Blond","Brown","Gray","Red","Sandy","White","Unknown/Other"]})
+ ]}
+]},
+{id:"p4a",code:"Part 4",name:"Beneficiary: Identity & Contact",sections:[
+ {title:"Part 4. Information About Beneficiary",fields:[
+  F("1","Alien Registration Number (A-Number) (if any)",4,"The beneficiary's A-Number, if they have one.",["Many beneficiaries abroad have none, so leave it blank."],"None"),
+  F("2","USCIS Online Account Number (if any)",4,"The beneficiary's USCIS online account number.",[],"None"),
+  F("3","U.S. Social Security Number (if any)",4,"The beneficiary's Social Security Number, if one was issued.",[],"None"),
+  ...NM("4","the beneficiary",["SINGH","GURPREET",""])
+ ]},
+ {title:"Other Names Used (if any)",fields:[
+  ...NM("5","any other name the beneficiary has used",["N/A","",""],["Include aliases, maiden name and nicknames.","Use Part 9 for more than one."])
+ ]},
+ {title:"Other Information About Beneficiary",fields:[
+  F("6","City/Town/Village of Birth",6,"Where the beneficiary was born.",[],"Jalandhar"),
+  F("7","Country of Birth",6,"The beneficiary's country of birth.",["This drives which visa queue applies in waiting-list categories."],"India"),
+  F("8","Date of Birth (mm/dd/yyyy)",6,"The beneficiary's date of birth.",["For children, age matters: under 21 versus 21 and over changes the category."],"05/02/1993"),
+  F("9","Sex",6,"Select Male or Female.",[],"☒ Male","",{checks:SEX}),
+  F("10","Has anyone else ever filed a petition for the beneficiary?",12,"Whether anyone, ever, filed an immigration petition for this person.",["The form says to select \"Unknown\" only if neither you nor the beneficiary knows."],"☒ No","",{checks:["Yes","No","Unknown"]})
+ ]},
+ {title:"Beneficiary's Physical Address (if abroad with no street number or name, leave 11.a and 11.b blank)",fields:[
+  ...AD("11","the beneficiary's physical address",["street","unit","city","state","zip","province","postal","country"],IND)
+ ]},
+ {title:"Other Address and Contact Information: U.S. address where the beneficiary intends to live (or \"SAME\")",fields:[
+  ...AD("12","the U.S. address where the beneficiary intends to live",["street","unit","city","state","zip"],USA,{street:"If it's the same as Items 11.a to 11.h, type or print \"SAME\" here."})
+ ]},
+ {title:"Beneficiary's address outside the United States, if different from 11.a - 11.h (or \"SAME\")",fields:[
+  ...AD("13","the beneficiary's address outside the U.S.",["street","unit","city","province","postal","country"],{street:"SAME"},{street:"If it's the same as Items 11.a to 11.h, type or print \"SAME\" here."}),
+  F("14","Daytime Telephone Number (if any)",4,"The beneficiary's daytime phone number.",["Include the country code for numbers abroad."],"+91 98765 43210"),
+  F("15","Mobile Telephone Number (if any)",4,"The beneficiary's mobile number.",[],"+91 98765 43210"),
+  F("16","Email Address (if any)",4,"The beneficiary's email address.",[],"gurpreet.s@example.com")
+ ]}
+]},
+{id:"p4b",code:"Part 4",name:"Beneficiary: Marriage & Family",sections:[
+ {title:"Beneficiary's Marital Information",fields:[
+  F("17","How many times has the beneficiary been married?",4,"The total number of the beneficiary's marriages, including the current one.",[],"1"),
+  F("18","Current Marital Status",8,"The beneficiary's marital status today.",["For sons and daughters, marital status changes the category, and marrying can end eligibility in some categories."],"☒ Married","",{checks:MS}),
+  F("19","Date of Current Marriage (if currently married) (mm/dd/yyyy)",4,"The date of the beneficiary's current marriage.",[],"02/14/2025"),
+  F("20.a","Place of Beneficiary's Current Marriage: City or Town",4,"The city or town where the beneficiary married.",[],"New York"),
+  F("20.b","State",4,"The state, if in the U.S.",[],"NY"),
+  F("20.c","Province",6,"The province, if outside the U.S.",[],""),
+  F("20.d","Country",6,"The country of marriage.",[],"United States")
+ ]},
+ {title:"Names of Beneficiary's Spouses (if any): current spouse first, then prior spouses",fields:[
+  ...NM("21","the beneficiary's Spouse 1",["SINGH","HARPREET",""],["Current spouse first. If you are filing for your spouse, that's you."]),
+  F("22","Date Marriage Ended (mm/dd/yyyy)",12,"When that marriage ended, if it has.",[],"N/A"),
+  ...NM("23","the beneficiary's Spouse 2",["N/A","",""]),
+  F("24","Date Marriage Ended (mm/dd/yyyy)",12,"When the marriage to Spouse 2 ended.",["Include divorce or death certificates for prior marriages."],"N/A")
+ ]},
+ {title:"Information About Beneficiary's Family: the beneficiary's spouse and children · Person 1",fields:[
+  ...NM("25","Person 1",["SINGH","HARPREET",""],["List the beneficiary's spouse and every child."]),
+  F("26","Relationship",4,"How Person 1 is related to the beneficiary: spouse, son or daughter.",[],"Spouse"),
+  F("27","Date of Birth (mm/dd/yyyy)",4,"Person 1's date of birth.",[],"09/16/1994"),
+  F("28","Country of Birth",4,"Person 1's country of birth.",[],"India")
+ ]},
+ {title:"Person 2",fields:[...NM("29","Person 2",["SINGH","AMAR",""]),F("30","Relationship",4,"How Person 2 is related to the beneficiary.",[],"Son"),F("31","Date of Birth (mm/dd/yyyy)",4,"Person 2's date of birth.",[],"08/30/2025"),F("32","Country of Birth",4,"Person 2's country of birth.",[],"United States")]},
+ {title:"Person 3",fields:[...NM("33","Person 3",["N/A","",""]),F("34","Relationship",4,"How Person 3 is related to the beneficiary.",[],""),F("35","Date of Birth (mm/dd/yyyy)",4,"Person 3's date of birth.",[],""),F("36","Country of Birth",4,"Person 3's country of birth.",[],"")]},
+ {title:"Person 4",fields:[...NM("37","Person 4",["N/A","",""]),F("38","Relationship",4,"How Person 4 is related to the beneficiary.",[],""),F("39","Date of Birth (mm/dd/yyyy)",4,"Person 4's date of birth.",[],""),F("40","Country of Birth",4,"Person 4's country of birth.",[],"")]},
+ {title:"Person 5",fields:[...NM("41","Person 5",["N/A","",""],["More than five family members? Continue in Part 9."]),F("42","Relationship",4,"How Person 5 is related to the beneficiary.",[],""),F("43","Date of Birth (mm/dd/yyyy)",4,"Person 5's date of birth.",[],""),F("44","Country of Birth",4,"Person 5's country of birth.",[],"")]}
+]},
+{id:"p4c",code:"Part 4",name:"Beneficiary: Entry, Documents & Work",sections:[
+ {title:"Beneficiary's Entry Information",fields:[
+  F("45","Was the beneficiary EVER in the United States?",12,"Whether the beneficiary has ever been in the U.S., even briefly.",["If they're in the U.S. now, complete 46.a to 46.d."],"☒ No","",{checks:["Yes","No"]}),
+  F("46.a","He or she arrived as a (Class of Admission)",3,"How the beneficiary last entered: for example B-2 visitor, F-1 student, or parolee.",["If they entered without inspection, say so; it affects whether they can adjust status in the U.S."],"N/A"),
+  F("46.b","Form I-94 Arrival-Departure Record Number",3,"The I-94 number from the beneficiary's last entry.",["Retrieve it from U.S. Customs and Border Protection's I-94 website."],"N/A"),
+  F("46.c","Date of Arrival (mm/dd/yyyy)",3,"The date of that arrival.",[],"N/A"),
+  F("46.d","Date authorized stay expired, or will expire, as shown on Form I-94 or I-95 (mm/dd/yyyy) or \"D/S\" for Duration of Status",3,"The \"admit until\" date on the I-94, or D/S for students and exchange visitors.",[],"N/A"),
+  F("47","Passport Number",4,"The beneficiary's passport number.",[],"Z1234567"),
+  F("48","Travel Document Number",4,"A travel document number, if they travel on one instead of a passport.",[],"N/A"),
+  F("49","Country of Issuance for Passport or Travel Document",4,"The country that issued it.",[],"India"),
+  F("50","Expiration Date for Passport or Travel Document (mm/dd/yyyy)",12,"When it expires.",["The passport generally needs to be valid when the beneficiary travels on an immigrant visa."],"03/19/2031")
+ ]},
+ {title:"Beneficiary's Employment Information: current employment, even outside the U.S. (\"Unemployed\" in 51.a if applicable)",fields:[
+  F("51.a","Name of Current Employer (if applicable)",12,"The beneficiary's current employer.",["Write \"Unemployed\" if they don't work."],"Punjab Agro Exports"),
+  ...AD("51","the beneficiary's employer",["street","unit","city","state","zip","province","postal","country"],IND).map((f,i)=>Object.assign(f,{n:"51."+String.fromCharCode(98+i)})),
+  F("52","Date Employment Began (mm/dd/yyyy)",12,"When the beneficiary started that job.",[],"01/10/2020")
+ ]},
+ {title:"Additional Information About Beneficiary",fields:[
+  F("53","Was the beneficiary EVER in immigration proceedings?",12,"Whether the beneficiary has ever been in removal, exclusion, deportation, rescission or other immigration court proceedings.",["Past proceedings can affect eligibility, so get legal advice if the answer is yes."],"☒ No","",{checks:["Yes","No"]}),
+  F("54","If you answered \"Yes,\" select the type of proceedings and provide the location and date of the proceedings.",12,"The type of proceedings.",[],"N/A","",{checks:["Removal","Exclusion/Deportation","Rescission","Other Judicial Proceedings"]}),
+  F("55.a","City or Town",4,"Where the proceedings took place.",[],"N/A"),
+  F("55.b","State",4,"The state of those proceedings.",[],"N/A"),
+  F("56","Date (mm/dd/yyyy)",4,"The date of the proceedings.",[],"N/A")
+ ]}
+]},
+{id:"p4d",code:"Part 4",name:"Beneficiary: Native Script & Processing",sections:[
+ {title:"If the beneficiary's native written language does not use Roman letters, write his or her name and foreign address in their native written language",fields:[
+  ...NM("57","the beneficiary, written in their native script",["ਸਿੰਘ","ਗੁਰਪ੍ਰੀਤ",""],["Only if the native language uses a non-Roman script such as Gurmukhi, Devanagari, Arabic or Cyrillic."]),
+  ...AD("58","the beneficiary's foreign address, written in native script",["street","unit","city","province","postal","country"],{street:"ਮਕਾਨ 12, ਮਾਡਲ ਟਾਊਨ",city:"ਜਲੰਧਰ",province:"ਪੰਜਾਬ",postal:"144003",country:"ਭਾਰਤ"})
+ ]},
+ {title:"If filing for your spouse, provide the last address at which you physically lived together (or \"Never lived together\" in 59.a)",fields:[
+  ...AD("59","the last address where you and your spouse lived together",["street","unit","city","state","zip","province","postal","country"],USA,{street:"If you never lived together, type or print \"Never lived together\" here."}),
+  F("60.a","Date From (mm/dd/yyyy)",6,"When you started living together there.",["Shared-residence evidence (lease, bills) helps show the marriage is genuine."],"02/14/2025"),
+  F("60.b","Date To (mm/dd/yyyy)",6,"When you stopped living together there.",[],"08/01/2025")
+ ]},
+ {title:"The beneficiary is in the United States and will apply for adjustment of status at the USCIS office in:",fields:[
+  F("61.a","City or Town",6,"The USCIS office city where the beneficiary would adjust status, for someone already in the U.S.",["Only immediate relatives and those otherwise eligible can adjust in the U.S.; how they entered matters."],"N/A"),
+  F("61.b","State",6,"The state of that USCIS office.",[],"N/A")
+ ]},
+ {title:"The beneficiary will not apply for adjustment of status in the U.S., but will apply for an immigrant visa abroad at the U.S. Embassy or U.S. Consulate in:",fields:[
+  F("62.a","City or Town",4,"The city of the U.S. Embassy or Consulate for the visa interview.",["The form notes that a consulate outside the beneficiary's country of last residence may not accept the case."],"New Delhi"),
+  F("62.b","Province",4,"The province or region, if applicable.",[],"Delhi"),
+  F("62.c","Country",4,"The country of that embassy or consulate.",[],"India")
+ ]}
+]},
+{id:"p5",code:"Part 5",name:"Other Information",sections:[
+ {title:"Part 5. Other Information",fields:[
+  F("1","Have you EVER previously filed a petition for this beneficiary or any other alien?",12,"Whether you've ever filed any immigration petition before, for anyone.",["If yes, give the name, place, date filed and result in 2.a to 5."],"☒ No","",{checks:["Yes","No"]}),
+  ...NM("2","the person you previously filed a petition for",["N/A","",""]),
+  F("3.a","City or Town",4,"Where that earlier petition was filed.",[],"N/A"),
+  F("3.b","State",4,"The state.",[],"N/A"),
+  F("4","Date Filed (mm/dd/yyyy)",4,"When the earlier petition was filed.",[],"N/A"),
+  F("5","Result (for example, approved, denied, withdrawn)",12,"What happened to the earlier petition.",["Earlier spousal petitions get extra scrutiny, so be complete."],"N/A")
+ ]},
+ {title:"If you are also submitting separate petitions for other relatives, provide names and relationships · Relative 1",fields:[
+  ...NM("6","Relative 1",["SINGH","AMAR",""]),
+  F("7","Relationship",12,"How Relative 1 is related to you.",["Filing petitions together lets USCIS process related cases side by side."],"Stepson")
+ ]},
+ {title:"Relative 2",fields:[
+  ...NM("8","Relative 2",["N/A","",""]),
+  F("9","Relationship",12,"How Relative 2 is related to you.",[],"N/A"),
+  F("Warning","WARNING and PENALTIES: USCIS investigates claimed relationships and verifies documents. Marriage fraud: up to 5 years in prison and $250,000 in fines. Falsifying or concealing a material fact: up to $10,000 and 5 years.",12,"The penalties statement at the end of Part 5.",["Never submit altered documents or invent a relationship."],"(Read before signing)","Marriage fraud and false statements carry criminal penalties.",{raw:true,h:70})
+ ]}
+]},
+{id:"p6",code:"Part 6",name:"Petitioner's Statement & Signature",sections:[
+ {title:"Part 6. Petitioner's Statement, Contact Information, Declaration, and Signature",fields:[
+  F("1.a","I can read and understand English, and I have read and understand every question and instruction on this petition and my answer to every question.",12,"Select 1.a if you read the petition yourself in English.",["Select either 1.a or 1.b, not both."],"☒ Selected","",{checks:["1.a"]}),
+  F("1.b","The interpreter named in Part 7. read to me every question and instruction on this petition and my answer to every question in ___, a language in which I am fluent.",12,"Select 1.b, and name the language, if an interpreter read the form to you.",["The interpreter must then complete Part 7, naming the same language."],"N/A","",{checks:["1.b"]}),
+  F("2","At my request, the preparer named in Part 8., ___, prepared this petition for me based only upon information I provided or authorized.",12,"Select this, and write the preparer's name, if someone else prepared the petition.",["Then the preparer completes Part 8."],"☒ John Smith, Esq.","",{checks:["2"]})
+ ]},
+ {title:"Petitioner's Contact Information",fields:[
+  F("3","Petitioner's Daytime Telephone Number",4,"Your daytime phone number.",[],"(631) 555-0142"),
+  F("4","Petitioner's Mobile Telephone Number (if any)",4,"Your mobile number.",[],"(631) 555-0142"),
+  F("5","Petitioner's Email Address (if any)",4,"Your email address.",[],"harpreet@example.com")
+ ]},
+ {title:"Petitioner's Declaration and Certification",fields:[
+  F("Declaration","Copies are exact photocopies of unaltered originals; you authorize release of information; you may be called for biometrics and will reaffirm the information under oath; you certify, under penalty of perjury, that everything is complete, true and correct.",12,"What you're agreeing to when you sign.",["Keep the originals; USCIS may ask for them later."],"(Read before signing)","",{raw:true,h:70}),
+  F("6.a","Petitioner's Signature (sign in ink)",8,"Your handwritten signature.",["Sign in ink. A missing signature gets the petition rejected."],"Harpreet Singh"),
+  F("6.b","Date of Signature (mm/dd/yyyy)",4,"The date you sign.",[],"12/02/2026","The form warns that an incomplete petition, or one missing required documents, may be denied.")
+ ]}
+]},
+{id:"p7",code:"Part 7",name:"Interpreter",sections:[
+ {title:"Part 7. Interpreter's Contact Information, Certification, and Signature (if you used one)",fields:[
+  F("1.a","Interpreter's Family Name (Last Name)",6,"The interpreter's last name.",["Leave Part 7 blank if you didn't use an interpreter."],"N/A"),
+  F("1.b","Interpreter's Given Name (First Name)",6,"The interpreter's first name.",[],""),
+  F("2","Interpreter's Business or Organization Name (if any)",12,"The interpreter's company or organization.",[],"")
+ ]},
+ {title:"Interpreter's Mailing Address",fields:[
+  ...AD("3","the interpreter's mailing address",["street","unit","city","state","zip","province","postal","country"],{})
+ ]},
+ {title:"Interpreter's Contact Information",fields:[
+  F("4","Interpreter's Daytime Telephone Number",4,"The interpreter's daytime phone.",[],""),
+  F("5","Interpreter's Mobile Telephone Number (if any)",4,"The interpreter's mobile phone.",[],""),
+  F("6","Interpreter's Email Address (if any)",4,"The interpreter's email.",[],""),
+  F("Certification","Interpreter's Certification: I am fluent in English and ___, the same language in Part 6, Item 1.b, and I have read to this petitioner every question and instruction and answer…",12,"The interpreter certifies under penalty of perjury that they read everything to you in that language.",["The language here must match Part 6, Item 1.b."],"(Interpreter names the language)","",{raw:true,h:64}),
+  F("7.a","Interpreter's Signature (sign in ink)",8,"The interpreter's signature.",[],""),
+  F("7.b","Date of Signature (mm/dd/yyyy)",4,"The date the interpreter signs.",[],"")
+ ]}
+]},
+{id:"p8",code:"Part 8",name:"Preparer",sections:[
+ {title:"Part 8. Contact Information, Declaration, and Signature of the Person Preparing this Petition, if Other Than the Petitioner",fields:[
+  F("1.a","Preparer's Family Name (Last Name)",6,"The preparer's last name.",["Leave Part 8 blank if you prepared the petition yourself."],"SMITH"),
+  F("1.b","Preparer's Given Name (First Name)",6,"The preparer's first name.",[],"JOHN"),
+  F("2","Preparer's Business or Organization Name (if any)",12,"The preparer's law firm or organization.",[],"Smith Immigration Law PLLC")
+ ]},
+ {title:"Preparer's Mailing Address",fields:[
+  ...AD("3","the preparer's mailing address",["street","unit","city","state","zip","province","postal","country"],{street:"100 Main St",unit:"Ste. 4",city:"Hauppauge",state:"NY",zip:"11788",country:"United States"})
+ ]},
+ {title:"Preparer's Contact Information",fields:[
+  F("4","Preparer's Daytime Telephone Number",4,"The preparer's daytime phone.",[],"(631) 555-0199"),
+  F("5","Preparer's Mobile Telephone Number (if any)",4,"The preparer's mobile phone.",[],""),
+  F("6","Preparer's Email Address (if any)",4,"The preparer's email.",[],"jsmith@example.com")
+ ]},
+ {title:"Preparer's Statement",fields:[
+  F("7.a","I am not an attorney or accredited representative but have prepared this petition on behalf of the petitioner and with the petitioner's consent.",12,"For non-lawyer preparers.",[],"","",{checks:["7.a"]}),
+  F("7.b","I am an attorney or accredited representative and my representation of the petitioner in this case ☐ extends ☐ does not extend beyond the preparation of this petition.",12,"For lawyers and accredited representatives, including whether they represent you beyond preparing the form.",["If representation extends beyond preparation, the attorney may need to submit Form G-28."],"☒ 7.b, extends","",{checks:["Extends","Does not extend"]}),
+  F("Certification","Preparer's Certification: I certify, under penalty of perjury, that I prepared this petition at the request of the petitioner… based only on information the petitioner provided or authorized.",12,"The preparer's sworn statement.",[],"(Read before signing)","",{raw:true,h:56}),
+  F("8.a","Preparer's Signature (sign in ink)",8,"The preparer's signature.",[],"J. Smith"),
+  F("8.b","Date of Signature (mm/dd/yyyy)",4,"The date the preparer signs.",[],"12/02/2026")
+ ]}
+]},
+{id:"p9",code:"Part 9",name:"Additional Information",sections:[
+ {title:"Part 9. Additional Information (copy this page as needed; sign and date each sheet)",fields:[
+  ...NM("1","you, the petitioner",["SINGH","HARPREET",""],["Put your name at the top of every extra sheet."]),
+  F("2","A-Number (if any)",12,"Your A-Number, if any, on every extra sheet.",[],"A- 098765432"),
+  ...["3","4","5","6","7"].flatMap(k=>[
+   F(k+".a","Page Number",4,"The page of the form that this extra answer belongs to.",["Each block (3 to 7) continues one answer."],k==="3"?"3":""),
+   F(k+".b","Part Number",4,"The part number of that question.",[],k==="3"?"2":""),
+   F(k+".c","Item Number",4,"The item number being continued.",[],k==="3"?"22.a":""),
+   F(k+".d","Additional information",12,"The continued answer itself.",["Be specific, and sign and date each sheet."],k==="3"?"Spouse 3: N/A (petitioner married only once)":"","",{h:70,lines:true})])
+ ]}
+]}
+];
+
+/* ================= BUILD ================= */
+const $=s=>document.querySelector(s), cam=$("#cam"), stage=$("#stage");
+let curPart=0, focusIdx=-1, boxes=[], zoomed=false, ty=0, baseS=1, baseX=0, sheetH=0;
+let visited=new Set(); try{visited=new Set(JSON.parse(localStorage.getItem("formsv")||localStorage.getItem("i589v")&&JSON.stringify(JSON.parse(localStorage.getItem("i589v")).map(k=>"i589:"+k))||"[]"))}catch(e){}
+const FORMS={
+ i589:{id:"i589",num:"I-589",name:"Application for Asylum and for Withholding of Removal",short:"Asylum & withholding of removal",
+  head:"Department of Homeland Security<br>U.S. Citizenship and Immigration Services<br>Form I-589 · Edition 07/28/26",h2:"I-589, Application for Asylum<br>and for Withholding of Removal",
+  edition:"Edition 07/28/26",pages:12,ph:"Find a box… try “passport” or “one year”",parts:P589,
+  card:"For people in the U.S. who fear persecution or torture if returned home. One application covers asylum, withholding of removal and Convention Against Torture protection.",
+  sub:"Every box on the form, explained. Click any box and the camera flies in to tell you exactly what belongs there, what trips people up, and what a clean answer looks like.",
+  meaning:"<b>I-589</b> is the form a person in the United States uses to ask for protection because they fear persecution or torture if sent back to their home country. One application asks for three kinds of protection at once: <b>asylum</b>, <b>withholding of removal</b>, and protection under the <b>Convention Against Torture</b>. It's filed with U.S. Citizenship and Immigration Services or, if you're already in removal proceedings, with the immigration court. This guide follows the 07/28/26 edition of the form.",
+  cards:[["Who files it","Anyone <b>physically in the U.S.</b>, whatever their current status or how they entered. A spouse and unmarried children <b>under 21</b> in the U.S. can usually be included on the same application."],
+   ["Two paths","<b>Affirmative:</b> not in removal proceedings, so you file with USCIS and interview with an asylum officer. <b>Defensive:</b> already in immigration court, so you file with the immigration judge."],
+   ["The clock","Asylum generally must be filed <b>within one year</b> of your last arrival, with narrow exceptions. Withholding and torture protection have <b>no one-year deadline</b>."],
+   ["What it proves","Your story, in your words: <b>what happened</b>, <b>who did it</b>, and <b>why</b>, tied to race, religion, nationality, political opinion or a particular social group. Honesty matters; a frivolous application has permanent consequences."]],
+  fine:"uscis.gov/i-589"},
+ i130:{id:"i130",num:"I-130",name:"Petition for Alien Relative",short:"Family-based petition",
+  head:"Department of Homeland Security<br>U.S. Citizenship and Immigration Services<br>Form I-130 · Edition 04/01/24",h2:"I-130, Petition for<br>Alien Relative",
+  edition:"Edition 04/01/24",pages:12,ph:"Find a box… try “marriage” or “consulate”",parts:P130,
+  card:"How a U.S. citizen or green card holder proves a qualifying family relationship, the first step for a relative to immigrate.",
+  sub:"Every box on the petition, explained. Click any box and the camera flies in to show what belongs there, which documents back it up, and what a clean answer looks like.",
+  meaning:"<b>I-130</b> is the petition a <b>U.S. citizen</b> or <b>lawful permanent resident</b> (the petitioner) files to prove a qualifying family relationship with a relative (the beneficiary) who wants to immigrate. Approval doesn't give the relative status by itself. It's the first step, after which the relative applies for an <b>immigrant visa abroad</b> or, if eligible, <b>adjusts status</b> in the United States. This guide follows the 04/01/24 edition of the form.",
+  cards:[["Who files it","The <b>petitioner</b> is the U.S. citizen or green card holder. The <b>beneficiary</b> is the relative. File a <b>separate I-130</b> for each relative."],
+   ["Who qualifies","U.S. citizens: <b>spouse, children, parents</b> and <b>brothers or sisters</b> (the last two only if the citizen is 21 or older). Green card holders: <b>spouse</b> and <b>unmarried children</b> only."],
+   ["Two speeds","<b>Immediate relatives</b> of citizens (spouses, unmarried children under 21, parents) have no annual cap. Everyone else waits in a <b>preference category</b> by priority date."],
+   ["What it proves","That the relationship is <b>real and legal</b>: birth and marriage certificates, proof that prior marriages ended, and for spouses, evidence the marriage is <b>genuine</b>. USCIS investigates claimed relationships."]],
+  fine:"uscis.gov/i-130"}
+};
+let FORM=null, PARTS=[], allFields=[];
+function setForm(id){
+ FORM=FORMS[id];PARTS=FORM.parts;allFields=[];
+ PARTS.forEach((p,pi)=>p.sections.forEach(s=>s.fields.forEach(f=>{if(!f._k){f._k=f.key||f.n;}f.key=id+":"+p.id+":"+f._k;f.pi=pi;allFields.push(f)})));
+ const nav=$("#nav");nav.innerHTML=`<div class="navlabel">${FORM.num} · Parts of the form</div>`;
+ PARTS.forEach((p,i)=>{const b=document.createElement("button");b.className="part";b.dataset.i=i;
+  b.innerHTML=`<small>${p.code}</small><span>${p.name}</span><div class="bar"><i></i></div>`;b.onclick=()=>gotoPart(i);nav.appendChild(b)});
+ nav.insertAdjacentHTML("beforeend",`<div class="navnote"><b>Shortcuts</b><br><kbd>→</kbd> <kbd>←</kbd> step through boxes<br><kbd>Esc</kbd> zoom out<br><kbd>/</kbd> search<br><br>Teal dots mark boxes you have explored.</div>`);
+ $("#logo").innerHTML=`${FORM.num} <b>decoded</b>`;$("#q").placeholder=FORM.ph;$("#q").value="";
+ buildMenu();curPart=-1;cam.innerHTML="";updateProgress();
+}
+function letters(el,t,base,hl){let h="";[...t].forEach((c,i)=>{const ch=c===" "?"&nbsp;":c;h+=`<span style="animation-delay:${base+i*.05}s">${hl&&hl(i,c)?`<em>${ch}</em>`:ch}</span>`});el.innerHTML=h}
+function countBoxes(F){return F.parts.reduce((a,p)=>a+p.sections.reduce((b,s)=>b+s.fields.length,0),0)}
+function buildHub(){
+ letters($("#hubT"),"Forms, box by box",.3,(i,c)=>i>=7&&i<=9);
+ $("#formCards").innerHTML=Object.values(FORMS).map((F,i)=>`<div class="fcard" data-id="${F.id}" style="animation-delay:${.9+i*.15}s"><div class="code">${F.num}</div><h3>${F.name}</h3><p>${F.card}</p><div class="meta"><span>${F.edition}</span><span>${F.pages} pages</span><span>${countBoxes(F)} boxes explained</span></div><div class="open">→</div></div>`).join("");
+ document.querySelectorAll(".fcard").forEach(c=>c.onclick=()=>{location.hash=c.dataset.id});
+}
+function buildMenu(){
+ $("#fmDD").innerHTML=`<div class="ddl">SWITCH FORM</div>`+Object.values(FORMS).map(F=>`<button data-id="${F.id}" class="${FORM&&FORM.id===F.id?"cur":""}"><b>${F.num}</b><span>${F.name}<small>${F.edition} · ${countBoxes(F)} boxes</small></span></button>`).join("")+`<button data-id="hub"><b style="font-size:20px">⌂</b><span>All forms<small>Back to the forms menu</small></span></button>`;
+ $("#fmDD").querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();$("#fmenu").classList.remove("open");
+  if(b.dataset.id==="hub"){location.hash="home";return}
+  if(FORM&&b.dataset.id===FORM.id)return; openForm(b.dataset.id,true)});
+}
+$("#fmBtn").onclick=e=>{e.stopPropagation();$("#fmenu").classList.toggle("open")};
+addEventListener("click",()=>$("#fmenu").classList.remove("open"));
+function renderIntro(F){
+ const c=F.cards.map((k,i)=>`<div class="card" style="animation-delay:${1.55+i*.15}s"><div class="ic">0${i+1}</div><h3>${k[0]}</h3><p>${k[1]}</p></div>`).join("");
+ $("#introInner").innerHTML=`<button class="backlink" id="backHub">← All forms</button><div class="kicker">${F.name}</div><h1 class="big" id="bigT"></h1><p class="sub">${F.sub}</p><p class="meaning">${F.meaning}</p><div class="about">${c}</div><button class="go" id="goBtn">Open the form</button><p class="fine">An educational guide, not legal advice. Always check the current edition and instructions at ${F.fine}.</p>`;
+ letters($("#bigT"),"Form "+F.num,.35,(i,c)=>c==="I"&&i>4);
+ $("#backHub").onclick=()=>{if(location.hash==="#home")route();else location.hash="home"};
+ $("#goBtn").onclick=()=>startForm();
+}
+function showHub(){unfocus();$("#intro").classList.add("gone");const h=$("#hub");h.scrollTop=0;buildHub();h.classList.remove("gone")}
+function showIntro(id){unfocus();setForm(id);renderIntro(FORM);$("#intro").scrollTop=0;$("#hub").classList.add("gone");$("#intro").classList.remove("gone")}
+function startForm(){$("#intro").classList.add("gone");$("#hub").classList.add("gone");burst();setTimeout(()=>{curPart=0;ty=30;renderSheet(0);fit(true);
+ const sh=cam.firstChild;sh.classList.remove("flip-in");sh.animate([{transform:"translateY(500px) rotateX(35deg) rotateZ(-6deg)",opacity:0},{transform:"none",opacity:1}],{duration:1200,easing:"cubic-bezier(.34,1.3,.64,1)"})},250);updateProgress()}
+function openForm(id,direct){unfocus();setForm(id);history.replaceState(null,"","#"+id);
+ const sp=$("#splash");sp.firstElementChild.innerHTML=`<small>Now exploring</small>Form ${FORM.num}`;sp.classList.remove("play");void sp.offsetWidth;sp.classList.add("play");
+ startForm()}
+function route(){const h=location.hash.slice(1);if(FORMS[h])showIntro(h);else showHub()}
+addEventListener("hashchange",route);
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function renderSheet(pi){
+ const p=PARTS[pi];
+ let h=`<div class="sheet flip-in"><div class="formhead"><div class="l">${FORM.head}</div><h2>${FORM.h2}<small>${p.code} · ${p.name}</small></h2></div>`;
+ if(pi===0)h+=`<div class="stamp">EXPLAINER</div>`;
+ p.sections.forEach(s=>{h+=`<div class="sec">${s.title}</div>`;if(s.note)h+=`<div class="secnote">${s.note}</div>`;h+=`<div class="grid">`;
+  s.fields.forEach(f=>{const ck=f.checks?`<div class="checks">${f.checks.map(c=>`<i>${c}</i>`).join("")}</div>`:"";
+   h+=`<div class="box${visited.has(f.key)?" done":""}" style="--s:${f.s};${f.h?`--h:${f.h}px`:""}" data-key="${f.key}"><span class="n">${f.raw?f.n+" ·":f.n+"."}</span><span class="lbl">${esc(f.l)}</span>${ck}${f.lines?`<div class="lines"></div>`:""}<span class="fill">${esc(f.e.slice(0,60))}</span></div>`});
+  h+=`</div>`});
+ h+=`</div>`;
+ cam.innerHTML=h;
+ boxes=[...cam.querySelectorAll(".box")];
+ boxes.forEach((b,i)=>{b.onclick=e=>{e.stopPropagation();focus(i)};setTimeout(()=>b.classList.add("in"),250+i*45)});
+ document.querySelectorAll(".part").forEach(b=>b.classList.toggle("active",+b.dataset.i===pi));
+ sheetH=cam.firstChild.offsetHeight;
+}
+function fit(instant){
+ const W=stage.clientWidth,H=stage.clientHeight;
+ baseS=Math.min(1,(W-60)/860); baseX=(W-860*baseS)/2;
+ const minTy=Math.min(30,H-sheetH*baseS-40); ty=Math.max(minTy,Math.min(30,ty));
+ if(!zoomed)setCam(baseX,ty,baseS,instant);
+}
+function setCam(x,y,s,instant){cam.classList.toggle("instant",!!instant);cam.style.transform=`translate(${x}px,${y}px) scale(${s})`;if(instant)void cam.offsetWidth}
+
+function gotoPart(pi,thenFocus){
+ if(pi===curPart&&cam.firstChild&&cam.firstChild.classList){if(thenFocus!=null)focus(thenFocus);else unfocus();return}
+ unfocus(true);
+ const sh=cam.querySelector(".sheet"); if(sh)sh.classList.add("flip-out");
+ const sp=$("#splash");sp.firstElementChild.innerHTML=`<small>${PARTS[pi].code}</small>${PARTS[pi].name}`;sp.classList.remove("play");void sp.offsetWidth;sp.classList.add("play");
+ setTimeout(()=>{curPart=pi;ty=30;renderSheet(pi);fit(true);if(thenFocus!=null)setTimeout(()=>focus(thenFocus),900)},sh?520:0);
+}
+
+function boxPos(b){let x=0,y=0,el=b;while(el&&el!==cam){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return{x,y,w:b.offsetWidth,h:b.offsetHeight}}
+
+function focus(i){
+ if(i<0||i>=boxes.length)return;
+ focusIdx=i;zoomed=true;const b=boxes[i],f=fieldOf(b);
+ boxes.forEach(x=>x.classList.remove("focus"));b.classList.add("focus");
+ cam.querySelector(".sheet").classList.add("zoomed");stage.classList.add("zoomedStage");
+ const mobile=innerWidth<=900, W=stage.clientWidth, H=stage.clientHeight;
+ const aW=mobile?W:Math.max(260,W-440+(innerWidth-stage.getBoundingClientRect().right));
+ const aH=mobile?Math.max(120,H-innerHeight*0.5):H;
+ const p=boxPos(b);
+ let s=Math.min(aW*0.78/p.w,aH*0.5/p.h,2.8);s=Math.max(s,0.6);
+ const cx=aW/2, cy=mobile?aH/2+10:H/2;
+ setCam(cx-(p.x+p.w/2)*s,cy-(p.y+p.h/2)*s,s);
+ // reticle
+ const r=$("#ret");r.classList.add("on");
+ Object.assign(r.style,{left:(cx-p.w*s/2-12)+"px",top:(cy-p.h*s/2-12)+"px",width:(p.w*s+24)+"px",height:(p.h*s+24)+"px"});
+ openDrawer(f,i);
+ visited.add(f.key);b.classList.add("done");try{localStorage.setItem("formsv",JSON.stringify([...visited]))}catch(e){}
+ updateProgress();
+}
+function unfocus(silent){
+ zoomed=false;focusIdx=-1;if(!silent)stopTour();
+ boxes.forEach(x=>x.classList.remove("focus"));const sh=cam.querySelector(".sheet");if(sh)sh.classList.remove("zoomed");
+ stage.classList.remove("zoomedStage");$("#ret").classList.remove("on");$("#drawer").classList.remove("open");
+ if(!silent)setCam(baseX,ty,baseS);
+}
+function fieldOf(b){return allFields.find(f=>f.key===b.dataset.key)}
+
+let typeTimer;
+function openDrawer(f,i){
+ const d=$("#drawer"),body=$("#dbody");
+ $("#crumb").textContent=`${PARTS[curPart].code} · Box ${i+1} of ${boxes.length}`;
+ body.classList.remove("show");void body.offsetWidth;
+ let h=`<div class="bignum${f.n.length>4?" sm":""}">${f.n}</div><div class="dtitle${f.l.length>150?" long":f.l.length>80?" mid":""}">${esc(f.l)}</div>`;
+ h+=`<div class="blk"><h4>What goes here</h4><p>${f.w}</p></div>`;
+ if(f.t.length)h+=`<div class="blk"><h4>Tips</h4><ul class="tips">${f.t.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
+ if(f.e)h+=`<div class="blk"><h4>Example</h4><div class="ex" id="ex"><span id="exT"></span><span class="caret"></span></div></div>`;
+ if(f.x)h+=`<div class="blk warn"><b>Watch out.</b> ${f.x}</div>`;
+ body.innerHTML=h;body.scrollTop=0;
+ [...body.children].forEach((c,k)=>c.style.animationDelay=(.35+k*.09)+"s");
+ body.classList.add("show");d.classList.add("open");
+ clearInterval(typeTimer);
+ if(f.e){let k=0;const T=$("#exT");setTimeout(()=>{typeTimer=setInterval(()=>{T.textContent=f.e.slice(0,++k);if(k>=f.e.length)clearInterval(typeTimer)},22)},800)}
+ $("#prevBtn").disabled=false;
+ $("#nextBtn").textContent=(i===boxes.length-1&&curPart<PARTS.length-1)?`Next: ${PARTS[curPart+1].code} →`:(i===boxes.length-1?"Finish ✓":"Next box →");
+}
+function step(dir){
+ if(focusIdx<0){focus(dir>0?0:boxes.length-1);return}
+ const n=focusIdx+dir;
+ if(n>=boxes.length){if(curPart<PARTS.length-1)gotoPart(curPart+1,0);else{unfocus();celebrate()}}
+ else if(n<0){if(curPart>0){const pp=curPart-1;gotoPart(pp,PARTS[pp].sections.reduce((a,s)=>a+s.fields.length,0)-1)}}
+ else focus(n);
+}
+function updateProgress(){
+ if(!allFields.length)return;
+ const tot=allFields.length,v=allFields.filter(f=>visited.has(f.key)).length;
+ $("#progTxt").textContent=`${v} / ${tot} boxes`;$("#ringFg").style.strokeDashoffset=94.25*(1-v/tot);
+ document.querySelectorAll(".part").forEach(b=>{const p=PARTS[b.dataset.i];const fs=p.sections.flatMap(s=>s.fields);b.querySelector(".bar i").style.width=(fs.filter(f=>visited.has(f.key)).length/fs.length*100)+"%"});
+}
+function celebrate(){const sp=$("#splash");sp.firstElementChild.innerHTML=`<small>All parts covered</small>Form explored.`;sp.classList.remove("play");void sp.offsetWidth;sp.classList.add("play");burst()}
+
+/* tour */
+let tourOn=false,tourT;
+function startTour(){tourOn=true;$("#tourBtn").classList.add("on");$("#tourBtn").textContent="■ Stop tour";if(focusIdx<0)focus(0);schedule()}
+function schedule(){clearTimeout(tourT);if(!tourOn)return;const bar=$("#tourBar");bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="width 7s linear";bar.style.width="100%";tourT=setTimeout(()=>{step(1);setTimeout(schedule,curPart!==undefined?950:0)},7000)}
+function stopTour(){if(!tourOn)return;tourOn=false;clearTimeout(tourT);$("#tourBtn").classList.remove("on");$("#tourBtn").textContent="▶ Guided tour";const bar=$("#tourBar");bar.style.transition="none";bar.style.width="0"}
+$("#tourBtn").onclick=()=>tourOn?stopTour():startTour();
+
+/* events */
+$("#closeBtn").onclick=()=>unfocus();
+$("#nextBtn").onclick=()=>{step(1);if(tourOn)schedule()};
+$("#prevBtn").onclick=()=>{step(-1);if(tourOn)schedule()};
+stage.addEventListener("click",()=>{if(zoomed)unfocus()});
+stage.addEventListener("wheel",e=>{e.preventDefault();if(zoomed){unfocus();return}ty-=e.deltaY;fit(false);setCam(baseX,ty,baseS,true)},{passive:false});
+let tY=null;stage.addEventListener("touchstart",e=>{tY=e.touches[0].clientY},{passive:true});
+stage.addEventListener("touchmove",e=>{if(zoomed||tY==null)return;ty+=e.touches[0].clientY-tY;tY=e.touches[0].clientY;fit(false);setCam(baseX,ty,baseS,true)},{passive:true});
+addEventListener("keydown",e=>{
+ if(e.target.tagName==="INPUT"){if(e.key==="Escape")e.target.blur();return}
+ if(e.key==="ArrowRight"||e.key==="ArrowDown"&&zoomed){e.preventDefault();step(1)}
+ else if(e.key==="ArrowLeft"||e.key==="ArrowUp"&&zoomed){e.preventDefault();step(-1)}
+ else if(e.key==="Escape")unfocus();
+ else if(e.key==="/"){e.preventDefault();$("#q").focus()}
+});
+addEventListener("resize",()=>{fit(true);if(zoomed&&focusIdx>=0)focus(focusIdx)});
+
+/* search */
+$("#q").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();boxes.forEach(b=>b.classList.remove("match"));if(!q)return;
+ const hit=allFields.find(f=>(f.l+" "+f.w+" "+f.t.join(" ")).toLowerCase().includes(q));
+ if(!hit)return;
+ const idxIn=p=>PARTS[p].sections.flatMap(s=>s.fields).indexOf(hit);
+ if(hit.pi!==curPart){gotoPart(hit.pi);setTimeout(()=>mark(q),700)}else mark(q);
+});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const m=boxes.findIndex(b=>b.classList.contains("match"));if(m>=0){e.target.blur();focus(m)}}});
+function mark(q){boxes.forEach(b=>{const f=fieldOf(b);if((f.l+" "+f.w+" "+f.t.join(" ")).toLowerCase().includes(q))b.classList.add("match")});
+ const m=boxes.find(b=>b.classList.contains("match"));if(m&&!zoomed){const p=boxPos(m);ty=stage.clientHeight/2-p.y*baseS;fit(false);setCam(baseX,ty,baseS)}}
+
+/* home */
+$("#homeBtn").onclick=()=>{if(location.hash==="#home")route();else location.hash="home"};
+
+/* ================= BACKGROUND ================= */
+const cv=$("#bg"),cx=cv.getContext("2d");let P=[],mx=-999,my=-999;
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}rs();addEventListener("resize",rs);
+for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.4,c:Math.random()<.2})
+addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY});
+function burst(){for(let i=0;i<60;i++){const a=Math.random()*Math.PI*2,v=Math.random()*6+2;P.push({x:innerWidth/2,y:innerHeight/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*2+1,c:true,life:90})}}
+let tick=0;
+(function loop(){tick++;cx.clearRect(0,0,innerWidth,innerHeight);
+ // drifting grid
+ cx.strokeStyle="rgba(80,110,170,.07)";cx.lineWidth=1;const g=48,o=(tick*.15)%g;
+ for(let x=-g+o;x<innerWidth;x+=g){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,innerHeight);cx.stroke()}
+ for(let y=-g+o;y<innerHeight;y+=g){cx.beginPath();cx.moveTo(0,y);cx.lineTo(innerWidth,y);cx.stroke()}
+ P=P.filter(p=>p.life===undefined||p.life-->0);
+ for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){p.vx+=dx/d*.05;p.vy+=dy/d*.05}
+  p.x+=p.vx;p.y+=p.vy;if(p.life===undefined){p.vx*=.995;p.vy*=.995;if(Math.abs(p.vx)<.05)p.vx+=(Math.random()-.5)*.05;if(Math.abs(p.vy)<.05)p.vy+=(Math.random()-.5)*.05}else{p.vx*=.96;p.vy*=.96}
+  if(p.x<0)p.x=innerWidth;if(p.x>innerWidth)p.x=0;if(p.y<0)p.y=innerHeight;if(p.y>innerHeight)p.y=0;
+  cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c?`rgba(255,181,71,${p.life!==undefined?p.life/90:.7})`:"rgba(150,175,230,.45)";cx.fill()}
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){cx.strokeStyle=`rgba(120,150,210,${.12*(1-d/110)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ requestAnimationFrame(loop)})();
+route();
+</script>
+</body>
+</html>
